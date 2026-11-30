@@ -6228,7 +6228,8 @@
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .mural-celda img {
+    .mural-celda img,
+    .mural-celda video {
       display: block;
       width: 100%;
       height: 100%;
@@ -6626,7 +6627,7 @@
     .juego-chip-dias { background: linear-gradient(135deg, #fde68a, #fbbf24); color: #6b3f00; }
 
     /* mural de cartas de afuera */
-    .mural-grid.afuera { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+    .mural-grid.afuera { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
 
     .mural-celda.afuera.tiene { box-shadow: 0 0 0 2px #a78bfa, 0 3px 8px rgba(60, 20, 90, 0.32); }
     .mural-celda.afuera.bloqueada { border-color: rgba(109, 40, 217, 0.45); background: repeating-linear-gradient(45deg, rgba(109, 40, 217, 0.08) 0 4px, transparent 4px 8px), rgba(248, 245, 255, 0.75); }
@@ -7236,7 +7237,8 @@
 
     .jg-carta-foto { width: 100%; height: 100%; overflow: hidden; border: 2px solid #fffdf7; border-radius: 5px; background: #efe4d2; }
 
-    .jg-carta-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .jg-carta-foto img,
+    .jg-carta-foto video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     .jg-carta-sin { display: grid; height: 100%; place-items: center; color: #a08a70; font-family: 'Permanent Marker', cursive; }
 
@@ -7530,7 +7532,7 @@
       .coleccion-bloque { padding: 1px 4px 2px; }
       .mural-recientes { min-height: 0; flex-wrap: nowrap; overflow: hidden; }
       .jg-estampa-nombre { display: none; }
-      .mural-grid.afuera { grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; align-content: stretch; }
+      .mural-grid.afuera { grid-template-rows: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; align-content: stretch; }
       .mural-grid.afuera .mural-celda { height: 100%; aspect-ratio: auto; }
       .coleccion-vitrinas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
       .vitrina { gap: 1px; padding: 2px 3px 3px; }
@@ -8147,10 +8149,15 @@ guías
     // Cartas exclusivas: fotos que NO están en el álbum. Solo se consiguen
     // jugando y viven en su propio mural, el de "Cartas de afuera".
     const CARTAS_EXCLUSIVAS = [
-      { id: 'c01', archivo: '1792425495128.jpg', fecha: '2025-03-03', nombre: 'La Que Habla Solo', tipo: 'Traviesa', rareza: 'comun', risa: 79, siesta: 12, frase: 'Contaba algo importantísimo. Nadie sabe qué.', exclusiva: true },
-      { id: 'c02', archivo: '1792425496651.jpg', fecha: '2025-03-03', nombre: 'Media Siesta', tipo: 'Dormilona', rareza: 'comun', risa: 74, siesta: 78, frase: 'Un ojo despierto, el otro ya se fue a dormir.', exclusiva: true },
-      { id: 'c08', archivo: '1792425496378.jpg', fecha: '2025-03-03', nombre: 'La de Buen Día', tipo: 'Romántica', rareza: 'comun', risa: 70, siesta: 10, frase: 'Le salió el sol en la cara y sonrió. Fin.', exclusiva: true },
-      { id: 'c09', archivo: '1792425495010.jpg', fecha: '2025-03-03', nombre: 'El Mentón', tipo: 'Dramática', rareza: 'rara', risa: 88, siesta: 52, frase: 'Mentón arriba, ojos entrecerrados, cero contexto.', exclusiva: true }
+      { id: 'x01', archivo: 'WhatsApp Image 2026-11-30 at 9.10.46 AM.jpeg', fecha: '2026-11-30', nombre: 'El Abrazo Largo', tipo: 'Romántica', rareza: 'comun', risa: 82, siesta: 18, frase: 'Un abrazo que no quería soltarse.', exclusiva: true },
+      { id: 'x02', archivo: 'WhatsApp Image 2026-11-30 at 9.10.46 AM (1).jpeg', fecha: '2026-11-30', nombre: 'El Baile', tipo: 'Romántica', rareza: 'rara', risa: 88, siesta: 14, frase: 'Bailamos con medio mundo mirando y yo solo veía tus ojos.', exclusiva: true },
+      { id: 'x03', archivo: 'WhatsApp Image 2026-11-30 at 9.10.46 AM (2).jpeg', fecha: '2026-11-30', nombre: 'Las Gafas', tipo: 'Traviesa', rareza: 'comun', risa: 91, siesta: 12, frase: 'Te acomodabas las gafas y no podías dejar de reírte.', exclusiva: true },
+      { id: 'x04', archivo: 'WhatsApp Image 2026-11-30 at 9.10.46 AM (3).jpeg', fecha: '2026-11-30', nombre: 'El Carrito Amarillo', tipo: 'Traviesa', rareza: 'rara', risa: 86, siesta: 20, frase: 'Un carrito amarillo, un chocolate y una portada que no esperaba.', exclusiva: true },
+      { id: 'x05', archivo: 'WhatsApp Image 2026-11-30 at 9.10.46 AM (4).jpeg', fecha: '2026-11-30', nombre: 'Las Flores', tipo: 'Romántica', rareza: 'epica', risa: 76, siesta: 16, frase: 'Girasoles, florecitas blancas y una peluche que se quedó para siempre.', exclusiva: true },
+      { id: 'x06', archivo: 'WhatsApp Image 2026-11-30 at 9.10.46 AM (5).jpeg', fecha: '2026-11-30', nombre: 'Su Novia Estuvo Aquí', tipo: 'Traviesa', rareza: 'comun', risa: 98, siesta: 8, frase: 'Su novia estuvo aquí 😜 y hasta te dejó un "te amo".', exclusiva: true },
+      { id: 'x07', archivo: 'WhatsApp Image 2026-11-30 at 9.10.46 AM (6).jpeg', fecha: '2026-11-30', nombre: 'Mi Angelito', tipo: 'Dramática', rareza: 'rara', risa: 95, siesta: 22, frase: 'Hola, soy su novia. Sí, mi angelito me cae mal jaja.', exclusiva: true },
+      { id: 'x08', archivo: 'WhatsApp Video 2026-11-30 at 9.10.46 AM.mp4', fecha: '2026-11-30', nombre: 'Déjame Robar Tu Corazón', tipo: 'Romántica', rareza: 'epica', risa: 80, siesta: 18, frase: 'Cuando te vieron frente a mí… déjame robar tu corazón, yo te regalo el mío.', exclusiva: true, video: true, poster: 'WhatsApp Video 2026-11-30 at 9.10.46 AM.jpg' },
+      { id: 'x09', archivo: 'WhatsApp Video 2026-11-30 at 9.10.46 AM (1).mp4', fecha: '2026-11-30', nombre: 'La Misma Cámara', tipo: 'Traviesa', rareza: 'comun', risa: 93, siesta: 10, frase: 'Los dos en la misma cámara, haciendo caras y sin querer soltarnos.', exclusiva: true, video: true, poster: 'WhatsApp Video 2026-11-30 at 9.10.46 AM (1).jpg' }
     ];
 
     // Clasificación de las 99 fotos del álbum: 47 comunes, 30 raras,
@@ -8374,6 +8381,7 @@ guías
     function srcCarta(carta) {
       if (!carta) return '';
       if (carta.src) return carta.src;
+      if (carta.video && carta.poster) return 'recuerdos/' + carta.poster;
       return 'recuerdos/' + (carta.archivo || '');
     }
     function totalCatalogo() { construirCatalogo(); return CARTAS.length; }
@@ -9063,14 +9071,25 @@ guías
 
       const marco = el('div', 'jg-carta-marco');
       const foto = el('div', 'jg-carta-foto');
-      const img = document.createElement('img');
-      img.alt = 'Carta ' + carta.nombre;
-      img.loading = 'lazy';
-      img.src = srcCarta(carta);
-      img.addEventListener('error', function () {
-        foto.replaceChildren(el('span', 'jg-carta-sin', '??'));
-      });
-      foto.append(img);
+      if (carta.video && opt.grande) {
+        const vid = document.createElement('video');
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.preload = 'metadata';
+        vid.poster = srcCarta(carta);
+        vid.src = 'recuerdos/' + carta.archivo;
+        vid.setAttribute('aria-label', carta.nombre);
+        foto.append(vid);
+      } else {
+        const img = document.createElement('img');
+        img.alt = 'Carta ' + carta.nombre;
+        img.loading = 'lazy';
+        img.src = srcCarta(carta);
+        img.addEventListener('error', function () {
+          foto.replaceChildren(el('span', 'jg-carta-sin', '??'));
+        });
+        foto.append(img);
+      }
       marco.append(foto);
 
       if (!opt.grande) {
@@ -9335,14 +9354,22 @@ guías
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
 
-    function revisarSobreDiario() {
-      const hoy = hoyISO();
-      if (estado.sobreDiario === hoy) return;
-      estado.sobreDiario = hoy;
-      estado.sobres.push(Object.assign(nuevoSobre('comun'), { diario: true }));
+    let avisoSobrePendiente = false;
+
+    function revisarSobrePorVisita() {
+      // Cada vez que entras al libro puede haber sorpresa: la mitad de las veces sí.
+      if (Math.random() >= 0.5) return;
+      estado.sobres.push(Object.assign(nuevoSobre('comun'), { visita: true }));
       estado.sobresTotal = (Number(estado.sobresTotal) || 0) + 1;
       guardar();
-      toast('🎁 Tu sobre gratis del día ya está en el mural');
+      pintarHud();
+      avisoSobrePendiente = true;
+    }
+
+    function mostrarAvisoSobre() {
+      if (!avisoSobrePendiente) return;
+      avisoSobrePendiente = false;
+      toast('🎁 Te dejé un sobre sorpresa 💌');
     }
 
     function revisarDias() {
@@ -9372,7 +9399,6 @@ guías
           toast('🔥 Racha de ' + estado.rachaDias + ' días: +' + premio.corazones + ' ❤️ y un sobre ' + (RAREZAS[premio.sobre] || RAREZAS.comun).corto);
         }
       }
-      revisarSobreDiario();
       guardar();
     }
 
@@ -9944,7 +9970,7 @@ guías
       if (!grid) return;
       grid.replaceChildren();
       grid.classList.toggle('holo', !!estado.marcoHolo);
-      const totalSlots = Math.max(8, Math.ceil(CARTAS_EXCLUSIVAS.length / 4) * 4);
+      const totalSlots = Math.max(9, Math.ceil(CARTAS_EXCLUSIVAS.length / 3) * 3);
       for (let i = 0; i < totalSlots; i++) {
         const carta = CARTAS_EXCLUSIVAS[i];
         if (!carta) {
@@ -10283,6 +10309,8 @@ guías
       pintarSpreadAfuera: pintarSpreadAfuera,
       pintarSpreadTienda: pintarSpreadTienda,
       refrescar: function () { pintarHud(); pintarMuralEnVivo(); pintarAfueraEnVivo(); pintarTiendaEnVivo(); },
+      regalarSobrePorVisita: revisarSobrePorVisita,
+      mostrarAvisoSobre: mostrarAvisoSobre,
       estado: function () { return estado; }
     };
     window.pintarSpreadMural = pintarSpreadMural;
@@ -14089,6 +14117,7 @@ const capitulos = [
       document.getElementById('vista-portada').style.display = 'none';
       document.getElementById('vista-libro').classList.add('visible');
       detenerCorazones();
+      if (window.Juego && Juego.regalarSobrePorVisita) Juego.regalarSobrePorVisita();
       idx = 0;
       page(0);
     }
@@ -14138,6 +14167,10 @@ const capitulos = [
       updateNav();
       iniciarQuizSiHaceFalta();
       if (window.Juego && Juego.refrescar) Juego.refrescar();
+      const spreadActual = albumSpreads && albumSpreads[nextIndex];
+      if (spreadActual && spreadActual.type === 'afuera' && window.Juego && Juego.mostrarAvisoSobre) {
+        window.setTimeout(function () { Juego.mostrarAvisoSobre(); }, 500);
+      }
 
       const activo = stage.querySelector('.spread.on');
       if (activo) {
