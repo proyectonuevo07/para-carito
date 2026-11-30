@@ -8393,15 +8393,18 @@ guías
       { id: 'postre', cat: 'vale', emoji: '🍰', nombre: 'Postre o antojo', precio: 30, detalle: 'Lo que se te antoje, a la hora que se te antoje.', limite: 'mes' },
       { id: 'masaje', cat: 'vale', emoji: '💆', nombre: 'Masaje de espalda', precio: 35, detalle: 'Diez minutos sin quejarme. Prometido.' },
       { id: 'pelicula', cat: 'vale', emoji: '🍿', nombre: 'Película con palomitas', precio: 35, detalle: 'Tú eliges la peli. Yo pongo las palomitas.', limite: 'mes' },
-      { id: 'cancion', cat: 'vale', emoji: '🎤', nombre: 'Canción dedicada', precio: 40, detalle: 'En vivo, aunque cante mal. Es la intención.' },
-      { id: 'desayuno', cat: 'vale', emoji: '🥞', nombre: 'Desayuno en la cama', precio: 45, detalle: 'Un domingo, sin alarma, con lo que te guste.', limite: 'mes' },
+      { id: 'beso', cat: 'vale', emoji: '💋', nombre: 'Beso sin avisar', precio: 35, detalle: 'Te lo doy cuando menos lo esperes. En público también cuenta.', mensaje: 'Ya canjeé un beso sin avisar 💋\nTe lo debo y en público también vale. Prepara la mejilla 😘' },
+      { id: 'piropos', cat: 'vale', emoji: '😍', nombre: 'Piropos por una hora', precio: 15, detalle: 'Cada diez minutos, una razón por la que me gustas.', mensaje: 'Ya canjeé piropos por una hora 😍\nTengo una lista de razones por las que me encantas y las voy a soltar todas 🥵' },
+      { id: 'selfie', cat: 'vale', emoji: '🤳', nombre: 'Selfie tonto juntos', precio: 20, detalle: 'Hacemos la cara más ridícula y se queda guardada para siempre.', mensaje: 'Ya canjeé nuestra selfie tonta 🤳\nLa cara más ridícula que podamos hacer, y la guardo para siempre 📸' },
+      { id: 'novia', cat: 'vale', emoji: '👑', nombre: 'Día de novia', precio: 55, detalle: 'Te trato como mi novia todo el día. Tú solo disfrutas.', limite: 'mes', mensaje: 'Ya canjeé un día de novia 👑\nHoy te trato como mi novia en todo. Tú solo disfruta, mi reina 🥰' },
+      { id: 'reto', cat: 'vale', emoji: '😜', nombre: 'Reto de cinco minutos', precio: 25, detalle: 'Hago lo que me pidas durante cinco minutos, sin quejarme.', mensaje: 'Ya canjeé el reto de cinco minutos 😜\nDime lo que quieras, que lo hago sin quejarme (y con risa) 🫡' },
+      { id: 'escapada', cat: 'vale', emoji: '🚗', nombre: 'Escapada sin destino', precio: 85, detalle: 'Yo escojo el lugar. Tú solo sube al carro y disfruta.', limite: 'mes', mensaje: 'Ya canjeé una escapada sin destino 🚗\nHago el plan, tú solo sube al carro. Sorpresa asegurada ✨' },
       { id: 'plan', cat: 'vale', emoji: '🗺️', nombre: 'Yo elijo el plan del día', precio: 50, detalle: 'Un día entero con el plan que tú escojas.', limite: 'mes' },
       { id: 'cafe', cat: 'vale', emoji: '☕', nombre: 'Café o tarde de compras', precio: 55, detalle: 'Salimos, caminamos y vemos qué encontramos.', limite: 'mes' },
       { id: 'salida', cat: 'vale', emoji: '🎡', nombre: 'Salida sorpresa', precio: 60, detalle: 'Yo escojo el lugar. Tú solo llevas tenis cómodos.', limite: 'mes' },
       { id: 'fotos', cat: 'vale', emoji: '📸', nombre: 'Tarde de fotos juntos', precio: 65, detalle: 'Tú eliges las poses. Yo soy el fotógrafo.', limite: 'mes' },
       { id: 'cena', cat: 'vale', emoji: '🍽️', nombre: 'Cena (tú eliges)', precio: 70, detalle: 'El lugar lo escoges tú. Yo invito.', limite: 'mes' },
       { id: 'picnic', cat: 'vale', emoji: '🧺', nombre: 'Picnic o atardecer', precio: 75, detalle: 'Manta, algo rico y el cielo de testigo.', limite: 'mes' },
-      { id: 'cartaMano', cat: 'vale', emoji: '✍️', nombre: 'Carta escrita a mano', precio: 80, detalle: 'De mi puño y letra. Sin borrar nada.', limite: 'mes' },
       { id: 'debo', cat: 'vale', emoji: '🎟️', nombre: 'Te debo una', precio: 100, detalle: 'Comodín para lo que tú quieras. Sin preguntas.', limite: 'mes' },
       { id: 'marcoHolo', cat: 'libro', emoji: '✨', nombre: 'Marcos holográficos', precio: 60, detalle: 'Todas tus cartas empiezan a brillar. Para siempre.', permanente: true },
       { id: 'stickerPack', cat: 'libro', emoji: '🐾', nombre: 'Sticker sorpresa', precio: 20, detalle: 'Un Snoopy nuevo se pega en tu mural.' },
@@ -8839,6 +8842,8 @@ guías
           id: item.id,
           nombre: item.nombre,
           emoji: item.emoji,
+          detalle: item.detalle || '',
+          mensaje: item.mensaje || '',
           comprado: hoyISO(),
           canjeado: null
         });
@@ -10284,9 +10289,12 @@ guías
       if (!vale) return;
       vale.canjeado = hoyISO();
       guardar();
+      const cuerpo = vale.mensaje
+        ? vale.mensaje
+        : 'Ya canjeé mi vale ' + vale.emoji + ': ' + vale.nombre;
       const texto = 'Hola, mi niño 💗\n\n'
-        + 'Ya canjeé mi vale ' + vale.emoji + '\n'
-        + '🎟️ Vale N.º ' + vale.codigo + ': ' + vale.nombre + '\n\n'
+        + cuerpo + '\n\n'
+        + '🎟️ Vale N.º ' + vale.codigo + '\n'
         + 'Lo guardé en nuestro libro de recuerdos 📖✨\n'
         + 'Cuando puedas, lo espero con muchas ganas 🥰';
       const base = WA_NUMERO ? 'https://wa.me/' + WA_NUMERO + '?text=' : 'https://wa.me/?text=';
