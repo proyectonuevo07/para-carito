@@ -8513,6 +8513,12 @@ guías
     function fusionar(remoto) {
       if (!remoto || typeof remoto !== 'object') return;
       const r = normalizar(remoto);
+      if (r.resetSobresToken && estado.resetSobresToken !== r.resetSobresToken) {
+        estado.sobres = [];
+        estado.sobresTotal = 0;
+        estado.sobresSinNueva = 0;
+        estado.resetSobresToken = r.resetSobresToken;
+      }
       ['corazones', 'historico', 'mejorRacha', 'partidas', 'aciertos', 'perfectas', 'sobresTotal'].forEach((k) => {
         estado[k] = Math.max(Number(estado[k]) || 0, Number(r[k]) || 0);
       });
