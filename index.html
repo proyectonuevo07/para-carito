@@ -14177,6 +14177,9 @@ const capitulos = [
       if (spreadActual && spreadActual.type === 'afuera' && window.Juego && Juego.mostrarAvisoSobre) {
         window.setTimeout(function () { Juego.mostrarAvisoSobre(); }, 500);
       }
+      if (spreadActual && spreadActual.type === 'fechas' && typeof window.mostrarAnimacionFecha === 'function') {
+        window.setTimeout(function () { window.mostrarAnimacionFecha(); }, 650);
+      }
 
       const activo = stage.querySelector('.spread.on');
       if (activo) {

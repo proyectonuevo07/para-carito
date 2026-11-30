@@ -208,7 +208,12 @@ create policy "recuerdos_eliminar" on storage.objects
     return nodo;
   }
 
+  const PARAM = new URLSearchParams(window.location.search || '');
+  const DEMO_FECHA = /^\d{4}-\d{2}-\d{2}$/.test(PARAM.get('demoFecha') || '') ? PARAM.get('demoFecha') : '';
+  const ES_DEMO = Boolean(DEMO_FECHA);
+
   function hoyISO() {
+    if (DEMO_FECHA) return DEMO_FECHA;
     const d = new Date();
     const mes = String(d.getMonth() + 1).padStart(2, '0');
     const dia = String(d.getDate()).padStart(2, '0');
@@ -1063,6 +1068,105 @@ create policy "recuerdos_eliminar" on storage.objects
       }
       .fechas-celebrar:hover { background: #fff; transform: scale(1.03); }
 
+      /* --- aviso del día anterior y sello del día especial --- */
+      .fechas-manana {
+        position: absolute;
+        top: 3%;
+        left: 50%;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border: 1px solid rgba(178, 58, 72, 0.35);
+        border-radius: 999px;
+        background: linear-gradient(135deg, #fff8e7, #ffe4e9);
+        box-shadow: 0 6px 18px rgba(90, 20, 40, 0.16);
+        color: #8d2b3d;
+        transform: translateX(-50%);
+        white-space: nowrap;
+      }
+      .fechas-manana-icono { font-size: clamp(16px, 2vw, 22px); }
+      .fechas-manana-texto { display: flex; flex-direction: column; line-height: 1.05; text-align: left; }
+      .fechas-manana-titulo { font-size: clamp(8px, 1vw, 10px); font-weight: 700; letter-spacing: 0.18em; }
+      .fechas-manana-nombre { font-family: 'Caveat', cursive; font-size: clamp(14px, 1.8vw, 19px); font-weight: 700; }
+      .fechas-manana-anios { font-size: clamp(8px, 1vw, 10px); opacity: 0.75; }
+      .fechas-manana-numero { font-family: 'Caveat', cursive; font-size: clamp(26px, 3.4vw, 38px); font-weight: 700; color: #b23a48; }
+      .fechas-sello-hoy {
+        align-self: center;
+        margin-top: 5px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(178, 58, 72, 0.1);
+        box-shadow: 0 0 18px rgba(255, 190, 90, 0.25);
+        color: #b23a48;
+        font-family: 'Caveat', cursive;
+        font-size: clamp(14px, 1.9vw, 20px);
+        font-weight: 700;
+      }
+
+      /* --- animación del día especial --- */
+      .rc-animacion {
+        position: fixed;
+        inset: 0;
+        z-index: 15000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(22, 8, 14, 0.72);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        animation: rcAnimFade 0.3s ease both;
+      }
+      @keyframes rcAnimFade { from { opacity: 0; } to { opacity: 1; } }
+      .rc-animacion-caja {
+        display: flex;
+        width: min(760px, 96vw);
+        max-height: 94dvh;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        overflow: auto;
+        padding: 14px;
+        border: 1px solid rgba(255, 228, 180, 0.4);
+        border-radius: 24px;
+        background: linear-gradient(155deg, #fff8ec, #ffe8df);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+      }
+      .rc-animacion-titulo { color: #8d2b3d; font-family: 'Caveat', cursive; font-size: clamp(20px, 3vw, 30px); font-weight: 700; }
+      .rc-animacion-caja video { width: 100%; max-height: 60dvh; border-radius: 16px; background: #f6e9d8; object-fit: contain; }
+      .rc-animacion-nota { color: #8d2b3d; font-family: 'Caveat', cursive; font-size: clamp(16px, 2.2vw, 22px); }
+      .rc-animacion-acciones { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+      .rc-animacion-btn,
+      .rc-animacion-play {
+        padding: 7px 16px;
+        border: 1px solid rgba(178, 58, 72, 0.35);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        color: #8d2b3d;
+        cursor: pointer;
+        font-family: 'Caveat', cursive;
+        font-size: 17px;
+      }
+      .rc-animacion-btn:hover,
+      .rc-animacion-play:hover { background: #fff; }
+      .rc-animacion-play[hidden] { display: none; }
+      .rc-portada-proximo {
+        display: block;
+        margin: 0 auto 10px;
+        padding: 5px 12px;
+        border: 1px solid rgba(255, 220, 150, 0.5);
+        border-radius: 999px;
+        background: rgba(40, 12, 22, 0.82);
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+        color: #ffe9b4;
+        font-family: 'Caveat', cursive;
+        font-size: 16px;
+        white-space: nowrap;
+      }
+      @media (prefers-reduced-motion: reduce) { .rc-animacion { animation: none; } }
+
       /* ------------------------------ confeti ---------------------------- */
       .rc-confeti {
         position: fixed;
@@ -1080,6 +1184,7 @@ create policy "recuerdos_eliminar" on storage.objects
         border-radius: 2px;
         animation: rc-caer linear forwards;
       }
+      .rc-confeti-encima { z-index: 16000; }
       @keyframes rc-caer {
         0% { transform: translateY(0) rotate(0deg); opacity: 1; }
         100% { transform: translateY(105vh) rotate(620deg); opacity: 0.9; }
@@ -1356,6 +1461,15 @@ create policy "recuerdos_eliminar" on storage.objects
         }
         .fechas-lista { gap: 4px; }
       }
+      @media (max-height: 560px) {
+        .rc-animacion { padding: 6px; }
+        .rc-animacion-caja { max-height: 96dvh; gap: 5px; padding: 8px; border-radius: 16px; }
+        .rc-animacion-caja video { max-height: 62dvh; }
+        .rc-animacion-titulo { font-size: 18px; }
+        .rc-animacion-nota { font-size: 14px; }
+        .rc-animacion-btn,
+        .rc-animacion-play { padding: 4px 10px; font-size: 14px; }
+      }
     `;
     document.head.append(estilo);
   }
@@ -1451,6 +1565,7 @@ create policy "recuerdos_eliminar" on storage.objects
 
       const estabaEn = typeof idx === 'number' ? idx : 0;
       if (typeof cancelarFlip === 'function') cancelarFlip();
+      if (typeof actualizarPortadaFecha === 'function') actualizarPortadaFecha();
       if (typeof renderAlbum === 'function') {
         renderAlbum();
         if (estabaEn > 0 && typeof mostrarSpread === 'function') {
@@ -1465,6 +1580,10 @@ create policy "recuerdos_eliminar" on storage.objects
   /* --------------------------- nuestras fechas -------------------------- */
 
   function hoyCero() {
+    if (DEMO_FECHA) {
+      const partes = DEMO_FECHA.split('-').map(Number);
+      return new Date(partes[0], partes[1] - 1, partes[2]);
+    }
     const ahora = new Date();
     return new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
   }
@@ -1520,9 +1639,139 @@ create policy "recuerdos_eliminar" on storage.objects
     return eventosOrdenados().some((evento) => evento.dias === 0);
   }
 
-  function lanzarConfeti(cantidad) {
+  function eventoDeHoy() {
+    return eventosOrdenados().find((evento) => evento.dias === 0) || null;
+  }
+
+  const VIDEO_ANIMACION = 'gemini_generated_video_3e26cb88.mp4';
+  const CLAVE_ANIMACION = 'rc-anim-fecha-' + hoyISO();
+  let overlayAnimacion = null;
+  let musicaActivaAntesDeAnimacion = false;
+
+  function pausarMusicaAnimacion() {
+    const a = document.getElementById('bg-music');
+    musicaActivaAntesDeAnimacion = Boolean(a && !a.paused);
+    if (a) a.pause();
+  }
+
+  function reanudarMusicaAnimacion() {
+    const a = document.getElementById('bg-music');
+    if (a && musicaActivaAntesDeAnimacion) a.play().catch(function () {});
+    musicaActivaAntesDeAnimacion = false;
+  }
+
+  function cerrarAnimacion() {
+    if (!overlayAnimacion) return;
+    const capa = overlayAnimacion;
+    overlayAnimacion = null;
+    const video = capa.querySelector('video');
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    capa.remove();
+    reanudarMusicaAnimacion();
+  }
+
+  function mostrarAnimacionFecha() {
+    const evento = eventoDeHoy();
+    if (!evento || overlayAnimacion) return;
+    if (!ES_DEMO) {
+      if (localStorage.getItem(CLAVE_ANIMACION)) return;
+      try { localStorage.setItem(CLAVE_ANIMACION, '1'); } catch (error) { /* sin permiso */ }
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      lanzarConfeti(50);
+      return;
+    }
+
+    pausarMusicaAnimacion();
+    const capa = crear('div', 'rc-animacion');
+    const caja = crear('div', 'rc-animacion-caja');
+    const titulo = crear('div', 'rc-animacion-titulo', (evento.icono || '💛') + ' ' + evento.titulo);
+    const video = document.createElement('video');
+    video.src = VIDEO_ANIMACION;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.setAttribute('aria-label', 'Animación de ' + evento.titulo);
+    video.addEventListener('loadedmetadata', function () {
+      try { video.currentTime = 3; } catch (error) { /* video sin metadatos */ }
+    }, { once: true });
+    const nota = crear('div', 'rc-animacion-nota', 'Hoy es tu día, Carito ♥');
+    const acciones = crear('div', 'rc-animacion-acciones');
+    const rever = crear('button', 'rc-animacion-btn', 'Ver de nuevo ↻');
+    rever.type = 'button';
+    rever.addEventListener('click', function () {
+      try { video.currentTime = 3; } catch (error) {}
+      video.play().catch(function () {});
+    });
+    const cerrar = crear('button', 'rc-animacion-btn', 'Cerrar ✕');
+    cerrar.type = 'button';
+    cerrar.addEventListener('click', cerrarAnimacion);
+    const play = crear('button', 'rc-animacion-play', '▶ Ver la animación');
+    play.type = 'button';
+    play.hidden = true;
+    play.addEventListener('click', function () {
+      try { video.currentTime = 3; } catch (error) {}
+      video.play().catch(function () {});
+      play.hidden = true;
+    });
+    video.addEventListener('playing', function () { play.hidden = true; });
+    const sonido = crear('button', 'rc-animacion-btn', '🔊 Activar sonido');
+    sonido.type = 'button';
+    sonido.addEventListener('click', function () {
+      video.muted = !video.muted;
+      sonido.textContent = video.muted ? '🔊 Activar sonido' : '🔇 Silenciar';
+    });
+    acciones.append(rever, sonido, cerrar);
+    caja.append(titulo, video, nota, acciones, play);
+    capa.append(caja);
+    capa.addEventListener('click', function (eventoRaton) {
+      if (eventoRaton.target === capa) cerrarAnimacion();
+    });
+    document.body.append(capa);
+    overlayAnimacion = capa;
+    video.addEventListener('ended', function () {
+      window.setTimeout(function () {
+        if (overlayAnimacion === capa) lanzarConfeti(70, true);
+      }, 150);
+    });
+    const esc = function (eventoTeclado) {
+      if (eventoTeclado.key !== 'Escape') return;
+      cerrarAnimacion();
+      document.removeEventListener('keydown', esc);
+    };
+    document.addEventListener('keydown', esc);
+    const intento = video.play();
+    if (intento && intento.catch) intento.catch(function () { play.hidden = false; });
+  }
+
+  function actualizarPortadaFecha() {
+    let badge = document.getElementById('rc-portada-proximo');
+    const proximo = eventosOrdenados()[0];
+    if (!proximo || proximo.dias !== 1) {
+      if (badge) badge.remove();
+      return;
+    }
+    if (!badge) {
+      badge = crear('span', 'rc-portada-proximo');
+      badge.id = 'rc-portada-proximo';
+      const boton = document.getElementById('open-book-btn');
+      if (boton && boton.parentNode) boton.parentNode.insertBefore(badge, boton);
+      else document.body.append(badge);
+    }
+    badge.textContent = (proximo.icono || '✨') + ' Mañana: ' + proximo.titulo + ' ♥';
+  }
+
+  window.mostrarAnimacionFecha = mostrarAnimacionFecha;
+  window.actualizarPortadaFecha = actualizarPortadaFecha;
+
+  function lanzarConfeti(cantidad, encima) {
     const colores = ['#b23a48', '#ffd166', '#6ff2a2', '#1db954', '#ff9aa2', '#8ecae6', '#ffffff'];
     const capa = crear('div', 'rc-confeti');
+    if (encima) capa.classList.add('rc-confeti-encima');
     const total = Math.max(20, Math.min(200, Number(cantidad) || 90));
     for (let i = 0; i < total; i += 1) {
       const papel = document.createElement('i');
@@ -1559,6 +1808,17 @@ create policy "recuerdos_eliminar" on storage.objects
     paginaIzq.append(crear('div', 'fechas-firma', `Con todo mi amor, ${CONFIG.firma}`));
     izquierda.append(paginaIzq);
 
+    if (proximo.dias === 1) {
+      const aviso = crear('div', 'fechas-manana');
+      aviso.append(crear('span', 'fechas-manana-icono', proximo.icono || '✨'));
+      const texto = crear('div', 'fechas-manana-texto');
+      texto.append(crear('span', 'fechas-manana-titulo', 'MAÑANA'));
+      texto.append(crear('span', 'fechas-manana-nombre', proximo.titulo));
+      if (anios > 0) texto.append(crear('span', 'fechas-manana-anios', anios + ' años juntos'));
+      aviso.append(texto, crear('span', 'fechas-manana-numero', '1'));
+      izquierda.append(aviso);
+    }
+
     const paginaDer = crear('div', 'fechas-page');
     paginaDer.append(crear('div', 'fechas-kicker', 'Fechas que no quiero olvidar'));
     paginaDer.append(crear('h3', 'fechas-titulo', 'Nuestro calendario'));
@@ -1591,14 +1851,15 @@ create policy "recuerdos_eliminar" on storage.objects
       : `Lo próximo: ${proximo.titulo}, en ${proximo.dias} día${proximo.dias === 1 ? '' : 's'}.`;
     paginaDer.append(crear('div', 'fechas-nota', proximoTexto));
 
+    const hoyEvento = eventoDeHoy();
+    if (hoyEvento) {
+      paginaDer.classList.add('fechas-hoy');
+      paginaDer.append(crear('div', 'fechas-sello-hoy', '♥ Hoy es ' + hoyEvento.titulo));
+    }
+
     derecha.append(paginaDer);
 
     pegarStickersDinamicos(izquierda, ['snoopy-corazon.png'], [3]);
-
-    if (esDiaEspecial() && !sessionStorage.getItem('rc-confeti')) {
-      sessionStorage.setItem('rc-confeti', '1');
-      window.setTimeout(() => lanzarConfeti(100), 900);
-    }
 
     return [izquierda, derecha];
   }
@@ -3181,6 +3442,7 @@ create policy "recuerdos_eliminar" on storage.objects
     conectarAccesoAdmin();
     crearOverlayPassword();
     crearPanel();
+    actualizarPortadaFecha();
     cargar();
   }
 
