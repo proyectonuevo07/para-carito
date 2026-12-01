@@ -6234,7 +6234,7 @@
       width: 100%;
       height: 100%;
       border-radius: 3px;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .mural-celda.tiene { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85) inset, 0 3px 7px rgba(50, 25, 20, 0.24); }
@@ -6369,7 +6369,7 @@
       overflow: hidden;
     }
 
-    .vitrina-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .vitrina-foto img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .vitrina-vacia { color: rgba(111, 74, 48, 0.45); font-family: 'Permanent Marker', cursive; font-size: clamp(14px, 2vw, 22px); }
 
     .vitrina.comun .vitrina-foto { background: linear-gradient(150deg, #b6f3e2, #4fd1c5); }
@@ -6449,7 +6449,7 @@
     .mural-reciente.epica { background: linear-gradient(150deg, #f0abfc, #86198f); }
     .mural-reciente.legendaria { background: linear-gradient(150deg, #fde047, #b45309); }
     .mural-reciente.afuera { box-shadow: 0 0 0 2px #7c3aed, 0 2px 5px rgba(50, 25, 20, 0.22); }
-    .mural-reciente img { display: block; width: 100%; height: 100%; border-radius: 3px; object-fit: cover; }
+    .mural-reciente img { display: block; width: 100%; height: 100%; border-radius: 3px; object-fit: contain; }
     .mural-reciente:hover { transform: translateY(-2px) scale(1.06); }
 
     .mural-vacio { margin: 0; color: rgba(111, 74, 48, 0.7); font-family: 'Special Elite', monospace; font-size: clamp(7px, 0.9vw, 9px); }
@@ -6568,7 +6568,7 @@
       box-shadow: 0 3px 8px rgba(70, 45, 25, 0.2);
     }
 
-    .jg-estampa-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .jg-estampa-foto img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .jg-estampa.comun .jg-estampa-foto { border-color: #5eead4; }
     .jg-estampa.rara .jg-estampa-foto { border-color: #93c5fd; }
     .jg-estampa.epica .jg-estampa-foto { border-color: #f0abfc; }
@@ -6614,7 +6614,7 @@
     .jg-elegir-carta.epica { border-color: #f0abfc; }
     .jg-elegir-carta.legendaria { border-color: #fcd34d; }
     .jg-elegir-carta.exclusiva { border-color: #a78bfa; }
-    .jg-elegir-carta img { display: block; width: 100%; aspect-ratio: 63 / 88; border-radius: 4px; object-fit: cover; }
+    .jg-elegir-carta img { display: block; width: 100%; aspect-ratio: 63 / 88; border-radius: 4px; object-fit: contain; }
     .jg-elegir-carta span { overflow: hidden; font-family: 'Caveat', cursive; font-size: clamp(9px, 1.2vw, 12px); line-height: 1; text-overflow: ellipsis; white-space: nowrap; }
     .jg-elegir-carta:hover { transform: translateY(-2px); }
 
@@ -7238,7 +7238,7 @@
     .jg-carta-foto { width: 100%; height: 100%; overflow: hidden; border: 2px solid #fffdf7; border-radius: 5px; background: #efe4d2; }
 
     .jg-carta-foto img,
-    .jg-carta-foto video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .jg-carta-foto video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
     .jg-carta-sin { display: grid; height: 100%; place-items: center; color: #a08a70; font-family: 'Permanent Marker', cursive; }
 
@@ -9075,7 +9075,7 @@ guías
       if (carta.exclusiva) nodo.append(el('span', 'jg-cinta', 'DE AFUERA'));
 
       const arriba = el('div', 'jg-carta-top');
-      arriba.append(el('span', 'jg-carta-nombre', carta.nombre));
+      arriba.append(el('span', 'jg-carta-nombre', carta.exclusiva ? 'Carta de afuera' : 'Carta'));
       arriba.append(el('span', 'jg-carta-hp', 'RIS ' + carta.risa));
 
       const marco = el('div', 'jg-carta-marco');
@@ -9106,8 +9106,7 @@ guías
         return nodo;
       }
 
-      const frase = el('p', 'jg-carta-frase' + (carta.pendiente ? ' pendiente' : ''),
-        carta.pendiente ? carta.frase : '“' + carta.frase + '”');
+      const frase = el('p', 'jg-carta-frase', rareza.nombre);
       const info = el('div', 'jg-carta-info');
       info.append(el('span', 'jg-carta-tipo', carta.tipo));
       info.append(el('span', 'jg-carta-fecha', carta.fecha ? fechaCorta(carta.fecha) : 'Sin fecha'));
@@ -9230,7 +9229,7 @@ guías
       const carta = resultado.carta;
       const info = RAREZAS[rareza] || RAREZAS[carta.rareza] || RAREZAS.comun;
       const ov = crearOverlay('jg-overlay-carta');
-      const panel = panelBase(ov, '', '¡' + carta.nombre + ' apareció!');
+      const panel = panelBase(ov, '', '¡Carta ' + info.nombre.toLowerCase() + ' apareció!');
       panel.classList.add('jg-panel-carta', 'jg-reveal-flash');
 
       const nodo = crearCartaNodo(carta, estado.cartas[carta.id], { grande: true, pointer: true });
@@ -9897,7 +9896,7 @@ guías
         foto.append(img);
         b.append(foto);
         if (mio) {
-          b.append(el('span', 'jg-estampa-nombre', carta.nombre));
+          b.append(el('span', 'jg-estampa-nombre', carta.exclusiva ? 'Carta de afuera' : 'Carta'));
           const est = estrellas(mio.nivel);
           if (est) b.append(el('span', 'jg-estampa-estrellas', est));
           b.addEventListener('click', function () {
@@ -10019,7 +10018,7 @@ guías
       const mio = estado.cartas[id];
       if (!carta || !mio) return;
       const ov = crearOverlay('jg-overlay-carta');
-      const panel = panelBase(ov, '', carta.nombre);
+      const panel = panelBase(ov, '', carta.exclusiva ? 'Carta de afuera' : 'Carta');
       panel.classList.add('jg-panel-carta');
       panel.append(crearCartaNodo(carta, mio, { grande: true, pointer: true }));
       panel.append(el('p', 'jg-resultado', 'La conseguiste el ' + fechaBonita(mio.obtenida) + '.'));
