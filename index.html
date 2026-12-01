@@ -2951,6 +2951,90 @@
 
     .track-row.active .track-index { color: var(--acento); opacity: 1; }
 
+    /* --- Fila de Ramona: interferencia de tele sin señal --- */
+    .track-row.tema-ramona.active {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #060403;
+      box-shadow:
+        inset 0 0 0 1px rgba(238, 199, 158, 0.34),
+        inset 0 0 34px rgba(255, 255, 255, 0.06),
+        0 8px 26px rgba(0, 0, 0, 0.32);
+      isolation: isolate;
+    }
+
+    .track-row.tema-ramona.active::before {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.2) 0 1px,
+        rgba(0, 0, 0, 0) 1px 3px
+      );
+      background-size: 100% 4px;
+      content: '';
+      opacity: 0.72;
+      mix-blend-mode: screen;
+      animation: tvLineas 0.34s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .track-row.tema-ramona.active::after {
+      position: absolute;
+      inset: 0;
+      background-image: url("musica/portadas/ramona-ruido.png");
+      background-size: 150px 150px;
+      content: '';
+      opacity: 0.38;
+      mix-blend-mode: screen;
+      animation: tvRuido 0.18s steps(2) infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .track-row.tema-ramona.active > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .track-row.tema-ramona.active .track-index {
+      color: #edc08d;
+      opacity: 1;
+    }
+
+    .track-row.tema-ramona.active .track-info {
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+    }
+
+    .track-row.tema-ramona.active .track-title {
+      color: #ffe1b8;
+      filter: drop-shadow(0 0 5px rgba(236, 176, 110, 0.8));
+    }
+
+    .track-row.tema-ramona.active .track-artist {
+      opacity: 0.82;
+    }
+
+    body:not(.musica-sonando) .track-row.tema-ramona.active::before,
+    body:not(.musica-sonando) .track-row.tema-ramona.active::after {
+      animation-play-state: paused;
+    }
+
+    @keyframes tvLineas {
+      from { background-position: 0 0; }
+      to { background-position: 0 4px; }
+    }
+
+    @keyframes tvRuido {
+      0% { background-position: 0 0; }
+      25% { background-position: -34px 22px; }
+      50% { background-position: 42px -18px; }
+      75% { background-position: -22px -36px; }
+      100% { background-position: 0 0; }
+    }
+
     .track-info {
       display: flex;
       min-width: 0;
@@ -3009,6 +3093,33 @@
       filter:
         drop-shadow(0 0 3px rgba(255, 214, 120, 0.55))
         drop-shadow(0 0 9px rgba(255, 178, 52, 0.4));
+    }
+
+    /* --- Brillo café para Ramona Flowers --- */
+    .track-title.nombre-cafe,
+    .mini-title.nombre-cafe,
+    .home-now-title.nombre-cafe {
+      color: #f3cf9f;
+      filter:
+        drop-shadow(0 0 3px rgba(230, 168, 104, 0.58))
+        drop-shadow(0 0 9px rgba(164, 98, 48, 0.46))
+        drop-shadow(0 0 18px rgba(104, 58, 24, 0.3));
+    }
+
+    .now-title.nombre-cafe,
+    .player-title.nombre-cafe {
+      color: #ffd8a6;
+      text-shadow:
+        0 0 9px rgba(236, 176, 110, 0.72),
+        0 0 24px rgba(178, 106, 50, 0.55),
+        0 0 50px rgba(112, 60, 24, 0.34);
+    }
+
+    .music-orb-title.nombre-cafe {
+      color: #f3cf9f;
+      filter:
+        drop-shadow(0 0 3px rgba(230, 168, 104, 0.58))
+        drop-shadow(0 0 10px rgba(164, 98, 48, 0.44));
     }
 
     .music-empty {
@@ -3402,6 +3513,463 @@
     @media (max-height: 620px) and (max-width: 760px) {
       .album-card .album-cover { width: 72px; min-width: 72px; }
       .album-head-cover { width: 76px; }
+    }
+
+    /* ===== Ramona Flowers: escenario especial ===== */
+    #view-song.modo-ramona {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .now-playing.modo-ramona {
+      position: relative;
+      display: block;
+      min-height: 100%;
+      overflow: hidden;
+      padding: clamp(18px, 3vmin, 32px) clamp(20px, 3.8vmin, 48px) clamp(14px, 2.4vmin, 24px);
+      isolation: isolate;
+    }
+
+    .now-playing.modo-ramona > :not(.ramona-fondo) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ramona-fondo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #050302;
+      pointer-events: none;
+    }
+
+    .ramona-foto {
+      position: absolute;
+      inset: -5%;
+      background: url("recuerdos/Picsart_26-09-21_21-47-28-513.jpg") center 42% / cover no-repeat;
+      filter: brightness(0.62) saturate(0.92) contrast(1.05);
+      transform-origin: 50% 48%;
+      animation: ramonaLatido 8.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .ramona-fondo::after {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(5, 3, 2, 0.9) 0%, rgba(5, 3, 2, 0.5) 42%, rgba(5, 3, 2, 0.16) 68%, rgba(5, 3, 2, 0.58) 100%),
+        linear-gradient(0deg, rgba(5, 3, 2, 0.94) 0%, rgba(5, 3, 2, 0.2) 36%, rgba(5, 3, 2, 0.34) 100%);
+      content: '';
+      pointer-events: none;
+    }
+
+    .ramona-destello {
+      position: absolute;
+      inset: -18%;
+      z-index: 1;
+      background: radial-gradient(circle at 24% 18%, rgba(255, 236, 194, 0.58), rgba(255, 208, 138, 0.16) 18%, transparent 46%);
+      mix-blend-mode: screen;
+      animation: ramonaDestello 9.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .ramona-chispas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ramona-chispa {
+      position: absolute;
+      width: var(--s, 9px);
+      height: var(--s, 9px);
+      background:
+        linear-gradient(90deg, transparent 0 36%, rgba(255, 255, 255, 0.94) 47% 53%, transparent 64% 100%),
+        linear-gradient(0deg, transparent 0 36%, rgba(255, 250, 230, 0.94) 47% 53%, transparent 64% 100%),
+        radial-gradient(circle, rgba(255, 255, 255, 0.98) 0 12%, rgba(255, 228, 168, 0.55) 24%, transparent 62%);
+      filter:
+        drop-shadow(0 0 4px rgba(255, 230, 175, 0.9))
+        drop-shadow(0 0 10px rgba(255, 186, 105, 0.45));
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(0.4);
+      animation: ramonaChispa var(--d, 4s) ease-in-out var(--retraso, 0s) infinite;
+      will-change: opacity, transform;
+    }
+
+    .ramona-interferencia {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      opacity: 0;
+      animation: ramonaInterferencia 6.5s linear infinite;
+      pointer-events: none;
+    }
+
+    .ramona-interferencia::before {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.24) 0 1px,
+        rgba(0, 0, 0, 0.06) 1px 3px
+      );
+      background-size: 100% 5px;
+      content: '';
+      opacity: 0.85;
+      mix-blend-mode: screen;
+      animation: tvLineas 0.3s linear infinite;
+    }
+
+    .ramona-interferencia::after {
+      position: absolute;
+      inset: -20%;
+      background-image: url("musica/portadas/ramona-ruido.png");
+      background-size: 220px 220px;
+      content: '';
+      opacity: 0.58;
+      mix-blend-mode: screen;
+      animation: tvRuido 0.16s steps(2) infinite;
+    }
+
+    .ramona-oscuro {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: radial-gradient(circle at 50% 45%, rgba(10, 7, 4, 0.5) 0%, rgba(4, 3, 2, 0.95) 58%, #030202 100%);
+      opacity: 0;
+      animation: ramonaOscuro 6.5s linear infinite;
+      pointer-events: none;
+    }
+
+    .ramona-logo {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.4vmin, 14px);
+      opacity: 0;
+      transform: scale(0.96);
+      animation: ramonaLogo 6.5s linear infinite;
+      pointer-events: none;
+    }
+
+    .ramona-logo::before {
+      position: absolute;
+      width: clamp(190px, 28vmin, 330px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 248, 228, 0.32), rgba(255, 222, 164, 0.1) 36%, transparent 70%);
+      content: '';
+      filter: blur(7px);
+      animation: ramonaLuz 6.5s ease-in-out infinite;
+    }
+
+    .ramona-logo img {
+      position: relative;
+      z-index: 1;
+      width: clamp(66px, 9.4vmin, 108px);
+      height: auto;
+      filter:
+        drop-shadow(0 0 10px rgba(255, 255, 255, 0.92))
+        drop-shadow(0 0 28px rgba(255, 238, 204, 0.58));
+    }
+
+    .ramona-logo span {
+      position: relative;
+      z-index: 1;
+      color: #fff6e8;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(16px, 2.2vmin, 24px);
+      letter-spacing: 0.14em;
+      text-shadow: 0 0 12px rgba(255, 232, 194, 0.7), 0 2px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Pausa: congela la interferencia y el logo tal cual estén. */
+    .now-playing.modo-ramona.pausado .ramona-fondo,
+    .now-playing.modo-ramona.pausado .ramona-fondo *,
+    .now-playing.modo-ramona.pausado .now-cover {
+      animation-play-state: paused !important;
+    }
+
+    #view-song[hidden] .ramona-fondo,
+    #view-song[hidden] .ramona-fondo * {
+      animation-play-state: paused;
+    }
+
+    /* Portada pequeña arriba a la izquierda + título al lado. */
+    .now-playing.modo-ramona .now-cover-wrap {
+      position: absolute;
+      top: clamp(14px, 2.2vmin, 26px);
+      left: clamp(18px, 3.2vmin, 34px);
+      display: block;
+      width: clamp(62px, 8.6vmin, 94px);
+      animation: none;
+    }
+
+    .now-playing.modo-ramona .now-cover-wrap::before {
+      display: none;
+    }
+
+    .now-playing.modo-ramona .now-cover {
+      border-radius: 12px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.58);
+    }
+
+    .now-playing.modo-ramona .now-cover.girar {
+      animation: none;
+    }
+
+    .now-playing.modo-ramona .now-meta {
+      position: absolute;
+      top: clamp(15px, 2.4vmin, 28px);
+      left: calc(clamp(18px, 3.2vmin, 34px) + clamp(62px, 8.6vmin, 94px) + 16px);
+      max-width: min(58%, 560px);
+      text-align: left;
+    }
+
+    .now-playing.modo-ramona .now-kicker {
+      font-size: 9px;
+      opacity: 0.6;
+      text-align: left;
+    }
+
+    .now-playing.modo-ramona .now-title {
+      margin-top: 2px;
+      font-size: clamp(21px, 3.1vmin, 37px);
+      line-height: 1.02;
+      text-align: left;
+    }
+
+    .now-playing.modo-ramona .now-artist {
+      margin-top: 2px;
+      color: #e9b987;
+      font-size: 12px;
+      opacity: 0.95;
+      text-align: left;
+    }
+
+    .now-playing.modo-ramona .now-letra-btn {
+      display: none;
+    }
+
+    /* Letra grande a la izquierda. */
+    .now-playing.modo-ramona .now-letra {
+      position: absolute;
+      top: clamp(112px, 15vh, 168px);
+      bottom: clamp(128px, 18vh, 184px);
+      left: clamp(18px, 4.2vmin, 54px);
+      display: block;
+      width: min(56%, 640px);
+      height: auto;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .now-playing.modo-ramona .now-letra-scroll {
+      height: 100%;
+      padding: 8px 18px 8px 2px;
+      scrollbar-width: none;
+    }
+
+    .now-playing.modo-ramona .now-letra-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .now-playing.modo-ramona .letra-linea {
+      padding: 5px 0;
+      color: #fff;
+      font-size: clamp(18px, 2.6vmin, 31px);
+      font-weight: 700;
+      line-height: 1.16;
+      opacity: 0.28;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
+    }
+
+    .now-playing.modo-ramona .letra-linea.activa {
+      color: #fff9f0;
+      opacity: 1;
+      text-shadow: 0 2px 22px rgba(0, 0, 0, 0.82);
+      transform: none;
+    }
+
+    .now-playing.modo-ramona .letra-linea.destacada {
+      color: #efc08c;
+      opacity: 0.46;
+    }
+
+    .now-playing.modo-ramona .letra-linea.destacada.activa {
+      color: #ffd9a6;
+      opacity: 1;
+      text-shadow:
+        0 0 12px rgba(236, 172, 100, 0.9),
+        0 0 30px rgba(156, 92, 42, 0.62),
+        0 2px 22px rgba(0, 0, 0, 0.82);
+    }
+
+    /* Controles abajo, como siempre. */
+    .now-playing.modo-ramona .seek {
+      position: absolute;
+      bottom: clamp(58px, 9.5vh, 92px);
+      left: 50%;
+      width: min(540px, 72%);
+      transform: translateX(-50%);
+    }
+
+    .now-playing.modo-ramona .now-controls {
+      position: absolute;
+      bottom: clamp(6px, 1.6vh, 16px);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Ajustes para pantallas chicas. */
+    @media (max-width: 760px) {
+      .now-playing.modo-ramona {
+        padding: 12px;
+      }
+
+      .now-playing.modo-ramona .now-cover-wrap {
+        top: 10px;
+        left: 12px;
+        width: 56px;
+      }
+
+      .now-playing.modo-ramona .now-meta {
+        top: 11px;
+        left: 80px;
+        max-width: calc(100% - 92px);
+      }
+
+      .now-playing.modo-ramona .now-title {
+        font-size: 18px;
+      }
+
+      .now-playing.modo-ramona .now-artist {
+        font-size: 11px;
+      }
+
+      .now-playing.modo-ramona .now-letra {
+        top: 84px;
+        right: 12px;
+        bottom: 126px;
+        left: 12px;
+        width: auto;
+      }
+
+      .now-playing.modo-ramona .now-letra-scroll {
+        padding: 6px 10px 6px 2px;
+      }
+
+      .now-playing.modo-ramona .letra-linea {
+        font-size: 17px;
+      }
+
+      .now-playing.modo-ramona .seek {
+        bottom: 60px;
+        width: calc(100% - 36px);
+      }
+
+      .now-playing.modo-ramona .now-controls {
+        bottom: 4px;
+      }
+
+      .ramona-logo img {
+        width: 64px;
+      }
+    }
+
+    @media (max-height: 620px) {
+      .now-playing.modo-ramona .now-letra {
+        top: 76px;
+        bottom: 108px;
+      }
+
+      .now-playing.modo-ramona .letra-linea {
+        font-size: 16px;
+        padding: 3px 0;
+      }
+
+      .now-playing.modo-ramona .seek {
+        bottom: 48px;
+      }
+    }
+
+    /* Animaciones del escenario. */
+    @keyframes ramonaLatido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    @keyframes ramonaDestello {
+      0%, 100% { opacity: 0.34; transform: translate3d(-4%, -3%, 0) scale(1); }
+      50% { opacity: 0.62; transform: translate3d(5%, 4%, 0) scale(1.12); }
+    }
+
+    @keyframes ramonaChispa {
+      0%, 100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(0.35); }
+      42%, 58% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(1); }
+      74% { opacity: 0.32; transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(0.7); }
+    }
+
+    @keyframes ramonaInterferencia {
+      0%, 60% { opacity: 0; }
+      64% { opacity: 0.9; }
+      68%, 78% { opacity: 1; }
+      81% { opacity: 0.46; }
+      83%, 100% { opacity: 0; }
+    }
+
+    @keyframes ramonaOscuro {
+      0%, 78% { opacity: 0; }
+      81% { opacity: 0.93; }
+      93% { opacity: 0.93; }
+      97%, 100% { opacity: 0; }
+    }
+
+    @keyframes ramonaLogo {
+      0%, 80% { opacity: 0; transform: scale(0.96); }
+      82% { opacity: 1; transform: scale(1); }
+      93% { opacity: 1; transform: scale(1.01); }
+      96%, 100% { opacity: 0; transform: scale(1.03); }
+    }
+
+    @keyframes ramonaLuz {
+      0%, 100% { opacity: 0.5; transform: scale(0.94); }
+      50% { opacity: 0.95; transform: scale(1.05); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ramona-foto,
+      .ramona-destello,
+      .ramona-chispa,
+      .ramona-interferencia,
+      .ramona-interferencia::before,
+      .ramona-interferencia::after,
+      .ramona-oscuro,
+      .ramona-logo,
+      .ramona-logo::before {
+        animation: none !important;
+      }
+
+      .ramona-interferencia,
+      .ramona-oscuro,
+      .ramona-logo {
+        opacity: 0 !important;
+      }
+
+      .ramona-chispa {
+        opacity: 0.65;
+      }
     }
 
     .video-thumb-wrap {
@@ -8008,6 +8576,17 @@ guías
 
         <section class="player-view" id="view-song" aria-label="Canción sonando" hidden>
           <div class="now-playing" id="now-playing">
+            <div class="ramona-fondo" id="ramona-fondo" aria-hidden="true">
+              <div class="ramona-foto"></div>
+              <div class="ramona-destello"></div>
+              <div class="ramona-chispas" id="ramona-chispas"></div>
+              <div class="ramona-interferencia"></div>
+              <div class="ramona-oscuro"></div>
+              <div class="ramona-logo">
+                <img src="musica/portadas/alvarito-diaz-logo.png" alt="" />
+                <span>tu canción</span>
+              </div>
+            </div>
             <div class="now-cover-wrap">
               <span class="now-cover cover-art" id="now-cover"><span class="cover-glyph" aria-hidden="true">♪</span></span>
             </div>
@@ -10670,6 +11249,7 @@ const capitulos = [
         acento: '#b9beff',
         esYoutube: true,
         canciones: [
+          { titulo: 'Ramona Flowers', artista: 'Álvaro Díaz', archivo: 'musica/letras/Alvaro Diaz - Ramona Flowers.mp3', portada: 'musica/portadas/ramona-flowers.jpg', cafe: true, tema: 'ramona', letra: { lineas: [[6.48,"Dice nena"],[8.53,"Me tiene' bebiéndome las pena'"],[11.86,"Escribiendo cancione' corta vena'"],[15,"Debí saber que eras danger como Abella"],[17.88,"Danger como Abella"],[20.48,"Dice nena"],[22.12,"Yo sé que soy un perro"],[24.18,"Pero tú ere' mala como Cruella"],[26.6,"Más mala que Cruella"],[28.86,"Ahora to' Twitter se vivió la novela"],[31.75,"Qué fuckin' novela"],[34.95,"Ya yo me he entera'o"],[38.47,"Qué hiciste el vierne' pasa'o"],[41.97,"Tus amigas te han chotea'o"],[45.14,"Y no te has confesa'o"],[47.87,"Te llamo y dice'"],[48.97,"No, que no, que no, que no"],[52.28,"No, que no, que no hizo na'"],[55.63,"No, que no, que no, que no"],[59.23,"Pero, ya yo me he entera'o"],[62.48,"Dice' no, que no, que no, que no"],[66.36,"No, que no, que no hizo na'"],[69.73,"No, que no, que no, que no"],[73.28,"Pero, ya yo me he entera'o"],[76.12,"Dice nena"],[78.26,"Tu corazón no se descongela"],[81.5,"Peligrosa como una favela"],[84.27,"Éramo' rock 'n' roll como Tommy y Pamela"],[88.13,"Tommy y Pamela"],[89.96,"Dice nena"],[91.86,"En verdad que yo ni duermo"],[94.11,"Dime si tú también te desvela'"],[96.4,"Como yo, te desvela'"],[98.33,"Te traté como una flor a lo Selena"],[101.62,"Y ahora doy pena"],[104.67,"Ya yo me he entera'o"],[107.82,"Qué hiciste el vierne' pasa'o"],[111.63,"Tus amigas te han chotea'o"],[114.64,"Y no te has confesa'o"],[117.33,"Te llamo y dice'"],[118.4,"No, que no, que no, que no"],[121.99,"No, que no, que no hizo na'"],[125.49,"No, que no, que no, que no"],[128.96,"Pero, ya yo me he entera'o"],[131.96,"Dice' no, que no, que no, que no"],[135.93,"No, que no, que no hizo na'"],[139.14,"No, que no, que no, que no"],[142.64,"Pero, ya yo me he entera'o"],[146.22,"No, no"],[153.27,"No, no, no, no, no (Nena)"],[160.08,"Baila, baila, mentirosa"],[163.7,"Baila, baila, mentirosa"],[167.24,"Baila, baila, mentirosa"]], resaltar: ["soy un perro","como Cruella","me he entera","vierne","chotea","confesa","Te llamo y dice","que no","Te traté como una flor","doy pena","No, no","Baila, baila, mentirosa"] } },
           { titulo: 'Buenos Aires en llamas', artista: 'Trueno', archivo: 'musica/letras/buenos-aires-en-llamas.mp3' },
           { titulo: 'TU MANTA', artista: 'Milo j', archivo: 'musica/letras/Tu manta.mp3' },
           { titulo: 'Enculado', artista: 'Yukun & NSQK', archivo: 'musica/letras/Enculado Nsqk.mp3' },
@@ -13243,6 +13823,13 @@ const capitulos = [
       }
     }
 
+    function aplicarBrillo(elemento, cancion) {
+      if (!elemento) return;
+      const cafe = !!(cancion && cancion.cafe);
+      elemento.classList.toggle('nombre-cafe', cafe);
+      elemento.classList.toggle('nombre-dorado', !!cancion && !!cancion.dorada && !cafe);
+    }
+
     function pintarAlbum(album) {
       cabeceraAlbum.replaceChildren();
 
@@ -13270,7 +13857,7 @@ const capitulos = [
         const fila = document.createElement('li');
         const boton = document.createElement('button');
         boton.type = 'button';
-        boton.className = 'track-row';
+        boton.className = 'track-row' + (cancion.tema === 'ramona' ? ' tema-ramona' : '');
         boton.dataset.indice = String(indice);
 
         const numero = document.createElement('span');
@@ -13282,7 +13869,7 @@ const capitulos = [
         const nombre = document.createElement('span');
         nombre.className = 'track-title';
         nombre.textContent = cancion.titulo;
-        if (cancion.dorada) nombre.classList.add('nombre-dorado');
+        aplicarBrillo(nombre, cancion);
         const artista = document.createElement('span');
         artista.className = 'track-artist';
         artista.textContent = cancion.artista || album.titulo;
@@ -13325,6 +13912,45 @@ const capitulos = [
       if (autoplay) reproducirActual();
     }
 
+    function esRamona(cancion) {
+      return !!(cancion && cancion.tema === 'ramona');
+    }
+
+    function crearChispasRamona() {
+      const contenedor = document.getElementById('ramona-chispas');
+      if (!contenedor || contenedor.childElementCount) return;
+      let semilla = 7919;
+      const azar = () => {
+        semilla = (semilla * 9301 + 49297) % 233280;
+        return semilla / 233280;
+      };
+      for (let i = 0; i < 26; i++) {
+        const chispa = document.createElement('span');
+        chispa.className = 'ramona-chispa';
+        chispa.style.left = (4 + azar() * 92).toFixed(2) + '%';
+        chispa.style.top = (5 + azar() * 88).toFixed(2) + '%';
+        chispa.style.setProperty('--s', (6 + azar() * 9).toFixed(1) + 'px');
+        chispa.style.setProperty('--r', (azar() * 90).toFixed(1) + 'deg');
+        chispa.style.setProperty('--d', (2.6 + azar() * 3.8).toFixed(2) + 's');
+        chispa.style.setProperty('--retraso', (-azar() * 6).toFixed(2) + 's');
+        contenedor.append(chispa);
+      }
+    }
+
+    function actualizarPausaRamona() {
+      const pausado = ahoraSonando.classList.contains('modo-ramona') && audio.paused;
+      ahoraSonando.classList.toggle('pausado', pausado);
+    }
+
+    function actualizarModoRamona(cancion) {
+      const activo = esRamona(cancion);
+      ahoraSonando.classList.toggle('modo-ramona', activo);
+      const vistaCancion = document.getElementById('view-song');
+      if (vistaCancion) vistaCancion.classList.toggle('modo-ramona', activo);
+      if (activo) crearChispasRamona();
+      actualizarPausaRamona();
+    }
+
     function pintarCancionVista(cancion, album) {
       const url = portadaFondo(cancion, album);
       ponerPortada(portadaCancion, url, album);
@@ -13332,18 +13958,19 @@ const capitulos = [
       ponerPortada(inicioAhoraPortada, url, album);
 
       miniTitulo.textContent = cancion.titulo;
-      miniTitulo.classList.toggle('nombre-dorado', !!cancion.dorada);
+      aplicarBrillo(miniTitulo, cancion);
       miniArtista.textContent = cancion.artista || album.titulo;
       inicioAhoraTitulo.textContent = cancion.titulo;
-      inicioAhoraTitulo.classList.toggle('nombre-dorado', !!cancion.dorada);
+      aplicarBrillo(inicioAhoraTitulo, cancion);
       inicioAhoraArtista.textContent = cancion.artista || album.titulo;
       orbTitulo.textContent = cancion.titulo;
-      orbTitulo.classList.toggle('nombre-dorado', !!cancion.dorada);
+      aplicarBrillo(orbTitulo, cancion);
 
       kickerCancion.textContent = 'Sonando ahora';
       tituloCancion.textContent = cancion.titulo;
-      tituloCancion.classList.toggle('nombre-dorado', !!cancion.dorada);
+      aplicarBrillo(tituloCancion, cancion);
       artistaCancion.textContent = cancion.artista || album.titulo;
+      actualizarModoRamona(cancion);
       reiniciarLetra(cancion);
       desactivarSpotify();
       ocultarNota();
@@ -13441,7 +14068,27 @@ const capitulos = [
       botonLetra.classList.remove('activo');
       botonLetra.setAttribute('aria-pressed', 'false');
       botonLetra.textContent = 'Letra ✨';
-      botonLetra.hidden = !(cancion && cancion.letra);
+      const ramona = esRamona(cancion);
+      botonLetra.hidden = ramona || !(cancion && cancion.letra);
+      if (ramona && cancion.letra) {
+        ahoraSonando.classList.add('modo-letra');
+        cargarLetra(cancion).then(function (lineas) {
+          if (cancionDeContexto() !== cancion) return;
+          letraLineas = lineas;
+          pintarLetra(lineas);
+          actualizarLetra(true);
+        }).catch(function () { /* sin letra */ });
+      }
+    }
+
+    function lineaDestacada(texto) {
+      const cancion = cancionDeContexto();
+      const cfg = cancion && cancion.letra;
+      if (!cfg || !Array.isArray(cfg.resaltar)) return false;
+      const limpio = String(texto || '').toLowerCase();
+      return cfg.resaltar.some(function (fragmento) {
+        return limpio.includes(String(fragmento || '').toLowerCase());
+      });
     }
 
     function pintarLetra(lineas) {
@@ -13451,6 +14098,7 @@ const capitulos = [
         const parrafo = document.createElement('p');
         parrafo.className = 'letra-linea';
         parrafo.textContent = linea.texto;
+        if (lineaDestacada(linea.texto)) parrafo.classList.add('destacada');
         trozo.append(parrafo);
       });
       panelLetraScroll.append(trozo);
@@ -13529,6 +14177,7 @@ const capitulos = [
 
     function actualizarEncabezado(vista) {
       botonAtras.hidden = vista === 'home';
+      tituloCabecera.classList.remove('nombre-cafe', 'nombre-dorado');
       if (vista === 'home') {
         eyebrow.textContent = 'Para Carito';
         tituloCabecera.textContent = 'Nuestra música';
@@ -13539,6 +14188,7 @@ const capitulos = [
         const cancion = cancionDeContexto();
         eyebrow.textContent = albumActual ? albumActual.titulo : 'Sonando ahora';
         tituloCabecera.textContent = cancion ? cancion.titulo : 'Reproduciendo';
+        if (cancion && cancion.cafe) tituloCabecera.classList.add('nombre-cafe');
       } else if (vista === 'busqueda') {
         eyebrow.textContent = 'Buscar canción';
         tituloCabecera.textContent = 'Encuentra su canción';
@@ -13764,6 +14414,7 @@ const capitulos = [
       });
       orb.classList.toggle('sonando', sonando);
       document.body.classList.toggle('musica-sonando', sonando);
+      actualizarPausaRamona();
     }
 
     function formatoTiempo(segundos) {
@@ -14084,7 +14735,7 @@ const capitulos = [
         const fila = document.createElement('li');
         const boton = document.createElement('button');
         boton.type = 'button';
-        boton.className = 'track-row search-row';
+        boton.className = 'track-row search-row' + (cancion.tema === 'ramona' ? ' tema-ramona' : '');
 
         const miniatura = document.createElement('span');
         miniatura.className = 'search-thumb';
@@ -14096,7 +14747,7 @@ const capitulos = [
         const nombre = document.createElement('span');
         nombre.className = 'track-title';
         nombre.textContent = cancion.titulo;
-        if (cancion.dorada) nombre.classList.add('nombre-dorado');
+        aplicarBrillo(nombre, cancion);
         const artista = document.createElement('span');
         artista.className = 'track-artist';
         artista.textContent = `${cancion.artista || '—'} · ${album.titulo}`;
