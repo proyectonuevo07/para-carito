@@ -152,6 +152,249 @@
       .hoja-final-foto .final-acciones { margin-bottom: 14px; }
     }
 
+    /* --- Última página: tiempo de lectura + foto de recuerdo --- */
+    .foto-final-pie {
+      position: relative;
+      z-index: 14;
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .foto-final-tiempo {
+      margin: 0;
+      padding: 4px 10px 5px;
+      border: 1px dashed rgba(139, 69, 19, 0.3);
+      background: #fffdf7;
+      box-shadow: 2px 3px 8px rgba(82, 45, 30, 0.14);
+      color: #8b4513;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(13px, 1.7vw, 18px);
+      line-height: 1.05;
+      text-align: center;
+      transform: rotate(-1.4deg);
+    }
+
+    .foto-final-tiempo strong {
+      color: #b23a48;
+      font-weight: 700;
+    }
+
+    .foto-final-botones {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px 8px;
+    }
+
+    .foto-final-cam,
+    .foto-final-quitar {
+      padding: 5px 12px 6px;
+      border: 1px solid rgba(139, 69, 19, 0.35);
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.92);
+      box-shadow: 1px 2px 6px rgba(82, 45, 30, 0.12);
+      color: #8b4513;
+      cursor: pointer;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(13px, 1.6vw, 17px);
+      line-height: 1;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .foto-final-cam:hover,
+    .foto-final-quitar:hover {
+      background: #fff;
+      transform: scale(1.04);
+    }
+
+    .foto-final-quitar {
+      border-color: rgba(178, 58, 72, 0.28);
+      color: #b23a48;
+      font-size: clamp(12px, 1.4vw, 15px);
+    }
+
+    .foto-final-quitar[hidden] {
+      display: none;
+    }
+
+    .foto-final-aviso {
+      margin: 0;
+      color: #b23a48;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(11px, 1.4vw, 15px);
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .foto-final-aviso[hidden] {
+      display: none;
+    }
+
+    .foto-final-sello {
+      position: absolute;
+      right: 4%;
+      bottom: 6%;
+      z-index: 3;
+      padding: 3px 8px 4px;
+      border-radius: 3px;
+      background: #fffdf7;
+      box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.16);
+      color: #b23a48;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(11px, 1.3vw, 15px);
+      line-height: 1;
+      transform: rotate(-4deg);
+      pointer-events: none;
+    }
+
+    /* Modal para tomarse la foto */
+    .foto-cam-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 21000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(40, 0, 10, 0.8);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+    }
+
+    .foto-cam-card {
+      position: relative;
+      width: min(92vw, 420px);
+      max-height: 92vh;
+      padding: 18px 18px 16px;
+      overflow: auto;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fffdf7, #fbeede);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      color: #4f352b;
+      font-family: 'Caveat', cursive;
+      text-align: center;
+      transform: rotate(-0.5deg);
+    }
+
+    .foto-cam-cerrar {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: transparent;
+      color: #8b4513;
+      cursor: pointer;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .foto-cam-titulo {
+      margin: 0 0 4px;
+      color: #8b4513;
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(20px, 3vw, 26px);
+      line-height: 1.1;
+    }
+
+    .foto-cam-texto {
+      margin: 0 0 10px;
+      color: #6d4c41;
+      font-size: clamp(15px, 2vw, 19px);
+      line-height: 1.18;
+    }
+
+    .foto-cam-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid rgba(139, 69, 19, 0.3);
+      border-radius: 10px;
+      background: #2a1712;
+    }
+
+    .foto-cam-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .foto-cam-count {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.18);
+      color: #fff;
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(48px, 12vw, 90px);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .foto-cam-count[hidden] {
+      display: none;
+    }
+
+    .foto-cam-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .foto-cam-btn {
+      padding: 8px 16px 9px;
+      border: 0;
+      border-radius: 999px;
+      background: #8b4513;
+      color: #fff;
+      cursor: pointer;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(15px, 2vw, 19px);
+      line-height: 1;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .foto-cam-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .foto-cam-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+      transform: none;
+    }
+
+    body.foto-cam-abierta {
+      overflow: hidden;
+    }
+
+    .foto-cam-btn.secundario {
+      border: 1px solid rgba(139, 69, 19, 0.35);
+      background: #fffdf7;
+      color: #8b4513;
+    }
+
+    .foto-cam-error {
+      margin: 10px 0 0;
+      color: #b23a48;
+      font-size: clamp(14px, 1.8vw, 17px);
+      line-height: 1.2;
+    }
+
+    .foto-cam-error[hidden] {
+      display: none;
+    }
+
     .btn-continue:focus-visible,
     .portada-btn:focus-visible,
     .nbtn:focus-visible,
@@ -2955,16 +3198,20 @@
     .track-row.tema-ramona {
       position: relative;
       overflow: hidden;
-    }
-
-    .track-row.tema-ramona.active {
       border-radius: 14px;
       background: #060403;
       box-shadow:
-        inset 0 0 0 1px rgba(238, 199, 158, 0.34),
-        inset 0 0 34px rgba(255, 255, 255, 0.06),
-        0 8px 26px rgba(0, 0, 0, 0.32);
+        inset 0 0 0 1px rgba(238, 199, 158, 0.3),
+        inset 0 0 30px rgba(255, 255, 255, 0.05),
+        0 6px 20px rgba(0, 0, 0, 0.28);
       isolation: isolate;
+    }
+
+    .track-row.tema-ramona.active {
+      box-shadow:
+        inset 0 0 0 1px rgba(238, 199, 158, 0.4),
+        inset 0 0 34px rgba(255, 255, 255, 0.07),
+        0 8px 26px rgba(0, 0, 0, 0.34);
     }
 
     .track-row.tema-ramona .ramona-fila-tv {
@@ -2975,7 +3222,7 @@
       height: 100%;
       object-fit: cover;
       filter: contrast(1.3) brightness(1.06) saturate(1.35);
-      opacity: 0;
+      opacity: 0.84;
       transition: opacity 0.25s;
       pointer-events: none;
     }
@@ -2984,7 +3231,7 @@
       opacity: 0.94;
     }
 
-    .track-row.tema-ramona.active::before {
+    .track-row.tema-ramona::before {
       position: absolute;
       inset: 0;
       background: repeating-linear-gradient(
@@ -3003,7 +3250,7 @@
       z-index: 0;
     }
 
-    .track-row.tema-ramona.active::after {
+    .track-row.tema-ramona::after {
       position: absolute;
       inset: 0;
       background:
@@ -3025,32 +3272,27 @@
       z-index: 0;
     }
 
-    .track-row.tema-ramona.active > :not(.ramona-fila-tv) {
+    .track-row.tema-ramona > :not(.ramona-fila-tv) {
       position: relative;
       z-index: 1;
     }
 
-    .track-row.tema-ramona.active .track-index {
+    .track-row.tema-ramona .track-index {
       color: #edc08d;
       opacity: 1;
     }
 
-    .track-row.tema-ramona.active .track-info {
+    .track-row.tema-ramona .track-info {
       text-shadow: 0 1px 3px rgba(0, 0, 0, 1), 0 0 12px rgba(0, 0, 0, 0.92);
     }
 
-    .track-row.tema-ramona.active .track-title {
+    .track-row.tema-ramona .track-title {
       color: #ffe1b8;
       filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 6px rgba(236, 176, 110, 0.7));
     }
 
-    .track-row.tema-ramona.active .track-artist {
+    .track-row.tema-ramona .track-artist {
       opacity: 0.82;
-    }
-
-    body:not(.musica-sonando) .track-row.tema-ramona.active::before,
-    body:not(.musica-sonando) .track-row.tema-ramona.active::after {
-      animation-play-state: paused;
     }
 
     @keyframes tvLineas {
@@ -13110,6 +13352,421 @@ const capitulos = [
       tryNextVideo();
     }
 
+    /* ---------- Última página: tiempo de lectura y foto de recuerdo ---------- */
+
+    const CLAVE_FOTO_FINAL = 'rc-foto-final-v1';
+    let inicioLecturaLibro = 0;
+    let tiempoLecturaFinal = 0;
+    let camRecuerdoStream = null;
+    let camRecuerdoTimer = 0;
+    let camRecuerdoEsc = null;
+    let camRecuerdoFoco = null;
+    let fotoAvisoTimer = 0;
+
+    function mostrarAvisoFoto(texto) {
+      const aviso = document.getElementById('foto-final-aviso');
+      if (!aviso) return;
+      aviso.textContent = texto;
+      aviso.hidden = false;
+      if (fotoAvisoTimer) window.clearTimeout(fotoAvisoTimer);
+      fotoAvisoTimer = window.setTimeout(function () {
+        aviso.hidden = true;
+        fotoAvisoTimer = 0;
+      }, 4200);
+    }
+
+    function iniciarTiempoLectura() {
+      inicioLecturaLibro = Date.now();
+      tiempoLecturaFinal = 0;
+      actualizarTiempoFinal();
+    }
+
+    function formatoTiempoLectura(ms) {
+      const total = Math.max(0, Math.round(Number(ms || 0) / 1000));
+      if (total < 60) return total + ' s';
+      const minutos = Math.floor(total / 60);
+      const segundos = total % 60;
+      if (minutos < 60) return minutos + ' min' + (segundos ? ' ' + segundos + ' s' : '');
+      const horas = Math.floor(minutos / 60);
+      const resto = minutos % 60;
+      return horas + ' h' + (resto ? ' ' + resto + ' min' : '');
+    }
+
+    function lecturaActual() {
+      if (tiempoLecturaFinal) return tiempoLecturaFinal;
+      if (inicioLecturaLibro) return Date.now() - inicioLecturaLibro;
+      return 0;
+    }
+
+    function pintarTiempoLectura(elemento) {
+      if (!elemento) return;
+      const ms = lecturaActual();
+      elemento.replaceChildren();
+      if (!ms) {
+        elemento.textContent = 'El tiempo corre desde que abres el libro';
+        return;
+      }
+      elemento.append(document.createTextNode('Llegaste hasta aquí en '));
+      const fuerte = document.createElement('strong');
+      fuerte.textContent = formatoTiempoLectura(ms);
+      elemento.append(fuerte);
+    }
+
+    function actualizarTiempoFinal() {
+      pintarTiempoLectura(document.getElementById('foto-final-tiempo'));
+    }
+
+    function detenerTiempoLectura() {
+      if (!inicioLecturaLibro || tiempoLecturaFinal) return;
+      tiempoLecturaFinal = Date.now() - inicioLecturaLibro;
+      actualizarTiempoFinal();
+    }
+
+    function leerFotoFinalGuardada() {
+      try { return localStorage.getItem(CLAVE_FOTO_FINAL) || ''; } catch (error) { return ''; }
+    }
+
+    function aplicarFotoFinalEn(boton, datos) {
+      if (!boton || !datos) return;
+      const imagen = boton.querySelector('img');
+      if (!imagen) return;
+      if (!boton.dataset.fotoOriginal) {
+        boton.dataset.fotoOriginal = boton.dataset.originalSrc || boton.dataset.resolvedSrc || imagen.getAttribute('src') || '';
+        boton.dataset.fotoNotaOriginal = boton.dataset.note || '';
+      }
+      boton.dataset.loaded = 'true';
+      boton.dataset.missing = 'false';
+      boton.dataset.resolvedSrc = datos;
+      boton.dataset.resolvedType = 'image';
+      boton.dataset.note = 'Tu foto de recuerdo';
+      boton.dataset.fotoPropia = 'true';
+      // Los manejadores del cargador original podrían pisar la foto nueva.
+      imagen.onload = null;
+      imagen.onerror = null;
+      imagen.src = datos;
+      let sello = boton.querySelector('.foto-final-sello');
+      if (!sello) {
+        sello = document.createElement('span');
+        sello.className = 'foto-final-sello';
+        sello.textContent = 'mi foto de hoy';
+        sello.setAttribute('aria-hidden', 'true');
+        boton.append(sello);
+      }
+    }
+
+    function actualizarFotoFinalUI() {
+      const tiene = Boolean(leerFotoFinalGuardada());
+      const camara = document.getElementById('foto-final-cam');
+      if (camara) camara.textContent = tiene ? '📸 Volver a tomarme otra' : '📸 Tómame una foto';
+      const quitar = document.getElementById('foto-final-quitar');
+      if (quitar) quitar.hidden = !tiene;
+    }
+
+    function quitarFotoFinalGuardada() {
+      try { localStorage.removeItem(CLAVE_FOTO_FINAL); } catch (error) { /* sin permiso */ }
+      const boton = document.querySelector('.hoja-final-foto .polaroid-item');
+      if (boton) {
+        const imagen = boton.querySelector('img');
+        const original = boton.dataset.fotoOriginal || boton.dataset.originalSrc || '';
+        const notaOriginal = boton.dataset.fotoNotaOriginal || '';
+        delete boton.dataset.fotoPropia;
+        boton.dataset.note = notaOriginal;
+        boton.dataset.resolvedSrc = original;
+        boton.dataset.resolvedType = 'image';
+        boton.dataset.loaded = 'false';
+        const sello = boton.querySelector('.foto-final-sello');
+        if (sello) sello.remove();
+        if (imagen && original) {
+          imagen.onload = function () {
+            boton.dataset.loaded = 'true';
+            boton.dataset.missing = 'false';
+          };
+          imagen.onerror = function () {
+            imagen.onload = null;
+            imagen.onerror = null;
+            boton.dataset.loaded = 'false';
+            if (typeof resolvePolaroidButton === 'function') resolvePolaroidButton(boton);
+          };
+          boton.dataset.loaded = 'true';
+          boton.dataset.missing = 'false';
+          imagen.src = original;
+        }
+      }
+      actualizarFotoFinalUI();
+      mostrarAvisoFoto('Listo, dejé la foto de siempre 🤍');
+    }
+
+    function montarFotoFinal(pagina) {
+      if (!pagina) return;
+      const rejilla = pagina.querySelector('.scatter-grid');
+      const boton = pagina.querySelector('.polaroid-item');
+      if (!boton) return;
+
+      const pie = document.createElement('div');
+      pie.className = 'foto-final-pie';
+      const tiempo = document.createElement('p');
+      tiempo.className = 'foto-final-tiempo';
+      tiempo.id = 'foto-final-tiempo';
+      pintarTiempoLectura(tiempo);
+      const botones = document.createElement('div');
+      botones.className = 'foto-final-botones';
+      const camara = document.createElement('button');
+      camara.type = 'button';
+      camara.className = 'foto-final-cam';
+      camara.id = 'foto-final-cam';
+      camara.textContent = '📸 Tómame una foto';
+      const quitar = document.createElement('button');
+      quitar.type = 'button';
+      quitar.className = 'foto-final-quitar';
+      quitar.id = 'foto-final-quitar';
+      quitar.textContent = 'Quitar mi foto';
+      quitar.hidden = true;
+      camara.addEventListener('click', abrirCamaraRecuerdo);
+      quitar.addEventListener('click', quitarFotoFinalGuardada);
+      const aviso = document.createElement('p');
+      aviso.className = 'foto-final-aviso';
+      aviso.id = 'foto-final-aviso';
+      aviso.hidden = true;
+      aviso.setAttribute('aria-live', 'polite');
+      botones.append(camara, quitar);
+      pie.append(tiempo, botones, aviso);
+      if (rejilla && rejilla.parentNode === pagina) rejilla.after(pie);
+      else pagina.append(pie);
+
+      const guardada = leerFotoFinalGuardada();
+      if (guardada) aplicarFotoFinalEn(boton, guardada);
+      actualizarFotoFinalUI();
+    }
+
+    function cerrarCamaraRecuerdo() {
+      if (camRecuerdoTimer) {
+        window.clearInterval(camRecuerdoTimer);
+        camRecuerdoTimer = 0;
+      }
+      if (camRecuerdoStream) {
+        camRecuerdoStream.getTracks().forEach(function (pista) { pista.stop(); });
+        camRecuerdoStream = null;
+      }
+      const capa = document.querySelector('.foto-cam-overlay');
+      if (capa) capa.remove();
+      document.body.classList.remove('foto-cam-abierta');
+      if (camRecuerdoEsc) {
+        document.removeEventListener('keydown', camRecuerdoEsc);
+        camRecuerdoEsc = null;
+      }
+      if (camRecuerdoFoco && camRecuerdoFoco.focus) camRecuerdoFoco.focus({ preventScroll: true });
+      camRecuerdoFoco = null;
+    }
+
+    function mostrarErrorCamara(tarjeta, texto) {
+      tarjeta.querySelectorAll('.foto-cam-contenido').forEach(function (nodo) { nodo.remove(); });
+      const contenido = document.createElement('div');
+      contenido.className = 'foto-cam-contenido';
+      const titulo = document.createElement('h3');
+      titulo.className = 'foto-cam-titulo';
+      titulo.textContent = 'Sin cámara';
+      const parrafo = document.createElement('p');
+      parrafo.className = 'foto-cam-texto';
+      parrafo.textContent = texto;
+      const acciones = document.createElement('div');
+      acciones.className = 'foto-cam-acciones';
+      const cerrar = document.createElement('button');
+      cerrar.type = 'button';
+      cerrar.className = 'foto-cam-btn';
+      cerrar.textContent = 'Usar la foto de siempre';
+      cerrar.addEventListener('click', cerrarCamaraRecuerdo);
+      acciones.append(cerrar);
+      contenido.append(titulo, parrafo, acciones);
+      tarjeta.append(contenido);
+      cerrar.focus({ preventScroll: true });
+    }
+
+    function capturarFotoCamara(video) {
+      const ancho = video.videoWidth || 0;
+      const alto = video.videoHeight || 0;
+      if (!ancho || !alto) return '';
+      const escala = Math.min(1, 1000 / Math.max(ancho, alto));
+      const lienzo = document.createElement('canvas');
+      lienzo.width = Math.max(1, Math.round(ancho * escala));
+      lienzo.height = Math.max(1, Math.round(alto * escala));
+      const contexto = lienzo.getContext('2d');
+      if (!contexto) return '';
+      contexto.translate(lienzo.width, 0);
+      contexto.scale(-1, 1);
+      contexto.drawImage(video, 0, 0, lienzo.width, lienzo.height);
+      try { return lienzo.toDataURL('image/jpeg', 0.86); } catch (error) { return ''; }
+    }
+
+    async function pedirCamaraRecuerdo(tarjeta) {
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+        mostrarErrorCamara(tarjeta, 'Este navegador no deja abrir la cámara. Te dejo la foto de siempre 🤍');
+        return;
+      }
+
+      tarjeta.querySelectorAll('.foto-cam-contenido').forEach(function (nodo) { nodo.remove(); });
+      const contenido = document.createElement('div');
+      contenido.className = 'foto-cam-contenido';
+      const titulo = document.createElement('h3');
+      titulo.className = 'foto-cam-titulo';
+      titulo.textContent = 'Sonríe, Carito';
+      const texto = document.createElement('p');
+      texto.className = 'foto-cam-texto';
+      texto.textContent = 'Cuando estés lista, toca el botón. Tienes 3 segundos.';
+      const marco = document.createElement('div');
+      marco.className = 'foto-cam-video-wrap';
+      const video = document.createElement('video');
+      video.className = 'foto-cam-video';
+      video.muted = true;
+      video.playsInline = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('aria-label', 'Vista de la cámara');
+      const cuenta = document.createElement('div');
+      cuenta.className = 'foto-cam-count';
+      cuenta.hidden = true;
+      marco.append(video, cuenta);
+      const acciones = document.createElement('div');
+      acciones.className = 'foto-cam-acciones';
+      const tomar = document.createElement('button');
+      tomar.type = 'button';
+      tomar.className = 'foto-cam-btn';
+      tomar.textContent = 'Tomar foto 📸';
+      tomar.disabled = true;
+      const cancelar = document.createElement('button');
+      cancelar.type = 'button';
+      cancelar.className = 'foto-cam-btn secundario';
+      cancelar.textContent = 'Cancelar';
+      cancelar.addEventListener('click', cerrarCamaraRecuerdo);
+      acciones.append(tomar, cancelar);
+      const error = document.createElement('p');
+      error.className = 'foto-cam-error';
+      error.hidden = true;
+      contenido.append(titulo, texto, marco, acciones, error);
+      tarjeta.append(contenido);
+      cancelar.focus({ preventScroll: true });
+
+      tomar.addEventListener('click', function () {
+        if (tomar.disabled || camRecuerdoTimer) return;
+        tomar.disabled = true;
+        let numero = 3;
+        cuenta.hidden = false;
+        cuenta.textContent = String(numero);
+        camRecuerdoTimer = window.setInterval(function () {
+          numero -= 1;
+          if (numero > 0) {
+            cuenta.textContent = String(numero);
+            return;
+          }
+          window.clearInterval(camRecuerdoTimer);
+          camRecuerdoTimer = 0;
+          cuenta.textContent = '📸';
+          const datos = capturarFotoCamara(video);
+          window.setTimeout(function () {
+            if (!document.body.contains(tarjeta)) return;
+            if (!datos) {
+              error.hidden = false;
+              error.textContent = 'No pude tomar la foto. Inténtalo otra vez o deja la de siempre 🤍';
+              tomar.disabled = false;
+              cuenta.hidden = true;
+              return;
+            }
+            let guardada = false;
+            try {
+              localStorage.setItem(CLAVE_FOTO_FINAL, datos);
+              guardada = true;
+            } catch (guardarError) { guardada = false; }
+            cerrarCamaraRecuerdo();
+            const boton = document.querySelector('.hoja-final-foto .polaroid-item');
+            aplicarFotoFinalEn(boton, datos);
+            actualizarFotoFinalUI();
+            mostrarAvisoFoto(guardada ? 'Foto guardada en este navegador 🤍' : 'Foto lista, pero no pude guardarla para después 🤍');
+          }, 280);
+        }, 1000);
+      });
+
+      try {
+        const flujo = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } }
+        });
+        if (!document.body.contains(tarjeta)) {
+          flujo.getTracks().forEach(function (pista) { pista.stop(); });
+          return;
+        }
+        camRecuerdoStream = flujo;
+        video.srcObject = flujo;
+        await video.play().catch(function () { /* espera al gesto */ });
+        tomar.disabled = false;
+      } catch (errorCamara) {
+        error.hidden = false;
+        error.textContent = 'No pude abrir la cámara. Puedes usar la foto de siempre 🤍';
+        tomar.disabled = true;
+        tomar.hidden = true;
+        if (!acciones.querySelector('.foto-cam-usar')) {
+          const usar = document.createElement('button');
+          usar.type = 'button';
+          usar.className = 'foto-cam-btn foto-cam-usar';
+          usar.textContent = 'Usar la foto de siempre';
+          usar.addEventListener('click', cerrarCamaraRecuerdo);
+          acciones.prepend(usar);
+          usar.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    function abrirCamaraRecuerdo() {
+      camRecuerdoFoco = document.activeElement;
+      const capa = document.createElement('div');
+      capa.className = 'foto-cam-overlay';
+      capa.setAttribute('role', 'dialog');
+      capa.setAttribute('aria-modal', 'true');
+      capa.setAttribute('aria-label', 'Foto de recuerdo');
+      const tarjeta = document.createElement('div');
+      tarjeta.className = 'foto-cam-card';
+      const cerrar = document.createElement('button');
+      cerrar.type = 'button';
+      cerrar.className = 'foto-cam-cerrar';
+      cerrar.setAttribute('aria-label', 'Cerrar');
+      cerrar.textContent = '×';
+      cerrar.addEventListener('click', cerrarCamaraRecuerdo);
+      tarjeta.append(cerrar);
+      capa.append(tarjeta);
+      capa.addEventListener('click', function (evento) {
+        if (evento.target === capa) cerrarCamaraRecuerdo();
+      });
+      camRecuerdoEsc = function (evento) {
+        if (evento.key === 'Escape') cerrarCamaraRecuerdo();
+      };
+      document.addEventListener('keydown', camRecuerdoEsc);
+      document.body.append(capa);
+      document.body.classList.add('foto-cam-abierta');
+
+      const contenido = document.createElement('div');
+      contenido.className = 'foto-cam-contenido';
+      const titulo = document.createElement('h3');
+      titulo.className = 'foto-cam-titulo';
+      titulo.textContent = '¿Te tomas una foto?';
+      const texto = document.createElement('p');
+      texto.className = 'foto-cam-texto';
+      texto.textContent = 'Sería un recuerdo tuyo en esta última página. Se guarda solo en este navegador; nadie más la ve.';
+      const acciones = document.createElement('div');
+      acciones.className = 'foto-cam-acciones';
+      const si = document.createElement('button');
+      si.type = 'button';
+      si.className = 'foto-cam-btn';
+      si.textContent = 'Sí, tómala 📸';
+      si.addEventListener('click', function () { pedirCamaraRecuerdo(tarjeta); });
+      const no = document.createElement('button');
+      no.type = 'button';
+      no.className = 'foto-cam-btn secundario';
+      no.textContent = 'No, gracias';
+      no.addEventListener('click', cerrarCamaraRecuerdo);
+      acciones.append(si, no);
+      contenido.append(titulo, texto, acciones);
+      tarjeta.append(contenido);
+      si.focus({ preventScroll: true });
+    }
+
     function renderPage(pageData = {}, esDerecha = false, opciones = {}) {
       const { muestra = false, kicker = '' } = opciones;
       const page = document.createElement('div');
@@ -13256,6 +13913,8 @@ const capitulos = [
         action.append(closeButton, addButton);
         page.append(action);
       }
+
+      if (pageData.isFinal) montarFotoFinal(page);
 
       return page;
     }
@@ -13457,7 +14116,7 @@ const capitulos = [
         textoNota.textContent = note;
         noteBox.append(textoNota);
       }
-      pintarMensajeFoto(noteBox, src);
+      if (!/^data:/i.test(String(src || ''))) pintarMensajeFoto(noteBox, src);
       lightboxContent.append(noteBox);
     }
 
@@ -14045,6 +14704,7 @@ const capitulos = [
       albumVacio.hidden = album.canciones.length > 0;
       actualizarListaActiva();
       actualizarPausaRamona();
+      actualizarTvFilas();
     }
 
     function abrirCancion(albumId, indice, opciones = {}) {
@@ -14092,8 +14752,28 @@ const capitulos = [
       const pausado = activo && audio.paused;
       ahoraSonando.classList.toggle('pausado', pausado);
       const enMarcha = activo && !audio.paused;
-      document.querySelectorAll('.ramona-tv, .ramona-fila-tv').forEach(function (video) {
+      document.querySelectorAll('.ramona-tv').forEach(function (video) {
         if (enMarcha) {
+          if (video.paused) {
+            const intento = video.play();
+            if (intento && intento.catch) intento.catch(function () { /* espera al gesto */ });
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    }
+
+    function filaTvVisible() {
+      return reproductor.classList.contains('open') && (vistaReproductor === 'album' || vistaReproductor === 'busqueda');
+    }
+
+    // La fila de Ramona siempre se ve como una tele encendida cuando estás en
+    // la lista, aunque la canción no esté sonando: así llama la atención.
+    function actualizarTvFilas() {
+      const visible = filaTvVisible();
+      document.querySelectorAll('.ramona-fila-tv').forEach(function (video) {
+        if (visible) {
           if (video.paused) {
             const intento = video.play();
             if (intento && intento.catch) intento.catch(function () { /* espera al gesto */ });
@@ -14390,6 +15070,7 @@ const capitulos = [
       actualizarEncabezado(vista);
       if (vista === 'home') actualizarInicioAhora();
       if (vista === 'album') actualizarListaActiva();
+      actualizarTvFilas();
     }
 
     function pintarFondo(url, album) {
@@ -14432,6 +15113,7 @@ const capitulos = [
       reproductor.classList.add('open');
       reproductor.setAttribute('aria-hidden', 'false');
       document.body.classList.add('reproductor-abierto');
+      actualizarTvFilas();
       window.setTimeout(() => botonCerrar.focus({ preventScroll: true }), 80);
     }
 
@@ -14439,6 +15121,7 @@ const capitulos = [
       reproductor.classList.remove('open');
       reproductor.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('reproductor-abierto');
+      actualizarTvFilas();
       if (document.activeElement && reproductor.contains(document.activeElement)) {
         document.activeElement.blur();
       }
@@ -14951,6 +15634,7 @@ const capitulos = [
         resultadosBusqueda.append(fila);
       });
       actualizarPausaRamona();
+      actualizarTvFilas();
     }
 
     function montarPlaylistSpotify() {
@@ -14967,6 +15651,7 @@ const capitulos = [
       document.getElementById('vista-portada').style.display = 'none';
       document.getElementById('vista-libro').classList.add('visible');
       detenerCorazones();
+      iniciarTiempoLectura();
       if (window.Juego && Juego.regalarSobrePorVisita) Juego.regalarSobrePorVisita();
       idx = 0;
       page(0);
@@ -15004,6 +15689,10 @@ const capitulos = [
       reajusteStickersTimer = window.setTimeout(repetirStickersLibres, 240);
     });
 
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') actualizarTvFilas();
+    });
+
     function mostrarSpread(nextIndex) {
       stage.querySelectorAll('.spread').forEach((spread, spreadIndex) => {
         const isCurrent = spreadIndex === nextIndex;
@@ -15018,6 +15707,7 @@ const capitulos = [
       iniciarQuizSiHaceFalta();
       if (window.Juego && Juego.refrescar) Juego.refrescar();
       const spreadActual = albumSpreads && albumSpreads[nextIndex];
+      if (spreadActual && spreadActual.isFinal) detenerTiempoLectura();
       if (spreadActual && spreadActual.type === 'afuera' && window.Juego && Juego.mostrarAvisoSobre) {
         window.setTimeout(function () { Juego.mostrarAvisoSobre(); }, 500);
       }

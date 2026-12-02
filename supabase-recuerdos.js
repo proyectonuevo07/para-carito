@@ -167,7 +167,7 @@ create policy "recuerdos_eliminar" on storage.objects
     inicio: '2022-11-20',
     inicioTexto: '20 de noviembre de 2022',
     eventos: [
-      { mes: 12, dia: 9, icono: '🎂', titulo: 'Cumpleaños de Carito', nota: 'El día en que llegaste al mundo', desde: 2010, cumple: true },
+      { mes: 12, dia: 9, icono: '🎂', titulo: 'Cumpleaños de Carito', nota: 'El día en que llegaste al mundo', desde: 2010, cumple: true, calendario: true },
       { mes: 2, dia: 21, icono: '🎈', titulo: 'Mi cumpleaños', nota: 'Y yo llegué para conocerte', desde: 2010, cumple: true },
       { mes: 2, dia: 14, icono: '💌', titulo: 'San Valentín', nota: 'El día de los enamorados' },
       { mes: 9, dia: 21, icono: '🌻', titulo: 'Flores amarillas', nota: 'Porque me acuerdo de ti' },
@@ -1053,6 +1053,25 @@ create policy "recuerdos_eliminar" on storage.objects
         white-space: nowrap;
       }
       .fechas-item-cuando.hoy { font-weight: 700; }
+      .fechas-item-calendario {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 3px;
+        margin-top: 4px;
+        padding: 2px 8px 3px;
+        border: 1px solid rgba(178, 58, 72, 0.34);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        color: #b23a48;
+        cursor: pointer;
+        font-family: 'Caveat', cursive;
+        font-size: clamp(10px, 1.3vw, 14px);
+        line-height: 1;
+        white-space: nowrap;
+        transition: background 0.18s ease, transform 0.18s ease;
+      }
+      .fechas-item-calendario:hover { background: #fff; transform: scale(1.03); }
       .fechas-celebrar {
         align-self: center;
         margin-top: 6px;
@@ -1470,6 +1489,40 @@ create policy "recuerdos_eliminar" on storage.objects
         .rc-animacion-btn,
         .rc-animacion-play { padding: 4px 10px; font-size: 14px; }
       }
+      @media (max-height: 640px) {
+        .fechas-page { gap: 6px; padding: 4% 6% 20px; }
+        .fechas-titulo { font-size: clamp(21px, 3.2vw, 34px); }
+        .fechas-lista { gap: 5px; }
+        .fechas-item { padding: 4px 9px; }
+        .fechas-item-titulo { font-size: clamp(13px, 1.75vw, 18px); }
+        .fechas-nota { font-size: clamp(13px, 1.75vw, 18px); }
+        .fechas-item-calendario { margin-top: 3px; padding: 1px 7px 2px; }
+        .fechas-celebrar { margin-top: 4px; padding: 5px 14px; }
+      }
+      @media (max-height: 560px) {
+        .fechas-page { gap: 4px; padding: 3% 6% 16px; }
+        .fechas-kicker { font-size: clamp(7px, 1vw, 9px); }
+        .fechas-titulo { font-size: clamp(18px, 2.8vw, 26px); }
+        .fechas-contador { margin-top: 2px; }
+        .fechas-numero { font-size: clamp(38px, 8vw, 56px); }
+        .fechas-numero-label { font-size: clamp(8px, 1vw, 10px); }
+        .fechas-desglose { font-size: clamp(13px, 1.8vw, 18px); }
+        .fechas-nota { font-size: clamp(12px, 1.6vw, 16px); }
+        .fechas-firma { padding-top: 2px; font-size: clamp(13px, 1.8vw, 18px); }
+        .fechas-lista { gap: 3px; }
+        .fechas-item { gap: 6px; padding: 2px 8px; }
+        .fechas-item-icono { font-size: clamp(12px, 1.6vw, 16px); }
+        .fechas-item-titulo { font-size: clamp(12px, 1.6vw, 16px); }
+        .fechas-item-fecha { font-size: clamp(7px, 0.9vw, 9px); }
+        .fechas-item-cuando { font-size: clamp(11px, 1.4vw, 14px); }
+        .fechas-item-calendario {
+          margin-top: 2px;
+          padding: 1px 6px 2px;
+          font-size: clamp(9px, 1.1vw, 11px);
+        }
+        .fechas-celebrar { margin-top: 3px; padding: 4px 12px; font-size: clamp(12px, 1.6vw, 15px); }
+        .fechas-sello-hoy { margin-top: 2px; padding: 2px 8px; font-size: clamp(11px, 1.5vw, 15px); }
+      }
     `;
     document.head.append(estilo);
   }
@@ -1787,6 +1840,21 @@ create policy "recuerdos_eliminar" on storage.objects
     window.setTimeout(() => capa.remove(), 5600);
   }
 
+  function abrirCalendarioCumple(evento) {
+    const dos = (n) => String(n).padStart(2, '0');
+    const inicio = evento.anio + dos(evento.mes) + dos(evento.dia);
+    const finFecha = new Date(evento.anio, evento.mes - 1, evento.dia + 1);
+    const fin = finFecha.getFullYear() + dos(finFecha.getMonth() + 1) + dos(finFecha.getDate());
+    const enlace = window.location.href.split('?')[0].split('#')[0];
+    const detalles = (evento.nota || 'Un día especial') + '.\n\nRegresa al álbum ese día para ver la sorpresa 🎁\n' + enlace;
+    const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent((evento.icono || '🎂') + ' ' + evento.titulo)
+      + '&dates=' + inicio + '/' + fin
+      + '&details=' + encodeURIComponent(detalles)
+      + '&recur=' + encodeURIComponent('RRULE:FREQ=YEARLY');
+    window.open(url, '_blank', 'noopener');
+  }
+
   function pintarSpreadFechas() {
     const izquierda = crear('div', 'hoja izq hoja-fechas');
     const derecha = crear('div', 'hoja der hoja-fechas');
@@ -1831,6 +1899,18 @@ create policy "recuerdos_eliminar" on storage.objects
       centro.append(crear('div', 'fechas-item-titulo', evento.titulo));
       const fechaTexto = `${evento.dia} de ${MESES[evento.mes - 1]}${evento.edad ? (evento.cumple ? ` · cumple ${evento.edad}` : ` · ${evento.edad} años`) : ''}`;
       centro.append(crear('div', 'fechas-item-fecha', fechaTexto));
+      if (evento.calendario) {
+        const agregar = crear('button', 'fechas-item-calendario', '📅 Al calendario');
+        agregar.type = 'button';
+        agregar.title = 'Agregar este día a tu calendario';
+        agregar.addEventListener('click', function () {
+          abrirCalendarioCumple(evento);
+          const pagina = item.closest('.fechas-page');
+          const nota = pagina ? pagina.querySelector('.fechas-nota') : null;
+          if (nota) nota.textContent = 'Cuando llegue el día, vuelve al álbum para ver la sorpresa 🎁';
+        });
+        centro.append(agregar);
+      }
       item.append(centro);
       const cuando = evento.dias === 0
         ? '¡es hoy!'
