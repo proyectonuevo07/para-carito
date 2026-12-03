@@ -2424,6 +2424,66 @@ create policy "recuerdos_eliminar" on storage.objects
     }
   };
 
+  /* ------------------------ foto final compartida ----------------------- */
+
+  const CLAVE_FOTO_FINAL_NUBE = 'foto_final';
+
+  window.guardarFotoFinalNube = async function (datos) {
+    try {
+      if (!conectar() || !datos) return '';
+      const respuesta = await fetch(datos);
+      const blob = await respuesta.blob();
+      const ruta = `foto-final/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const subida = await ESTADO.sb.storage.from(CONFIG.bucket).upload(ruta, blob, {
+        cacheControl: '3600',
+        upsert: true,
+        contentType: 'image/jpeg'
+      });
+      if (subida.error) throw subida.error;
+      const publica = ESTADO.sb.storage.from(CONFIG.bucket).getPublicUrl(ruta);
+      const url = publica.data.publicUrl;
+      const guardado = await window.juegoGuardarNube(CLAVE_FOTO_FINAL_NUBE, { url: url, ruta: ruta });
+      if (!guardado) throw new Error('No se pudo guardar la foto');
+      return url;
+    } catch (error) {
+      return '';
+    }
+  };
+
+  window.leerFotoFinalNube = async function () {
+    try {
+      if (!conectar()) return null;
+      const respuesta = await ESTADO.sb
+        .from(CONFIG.tablaAjustes)
+        .select('valor')
+        .eq('clave', CLAVE_FOTO_FINAL_NUBE)
+        .maybeSingle();
+      if (respuesta.error) return null;
+      const valor = respuesta.data ? respuesta.data.valor : null;
+      if (!valor) return '';
+      if (typeof valor === 'string') return valor;
+      return valor.url || '';
+    } catch (error) {
+      return null;
+    }
+  };
+
+  window.borrarFotoFinalNube = async function () {
+    try {
+      if (!conectar()) return false;
+      const valor = await window.juegoLeerNube(CLAVE_FOTO_FINAL_NUBE);
+      const ruta = valor && valor.ruta;
+      if (ruta) await ESTADO.sb.storage.from(CONFIG.bucket).remove([ruta]);
+      const borrado = await ESTADO.sb
+        .from(CONFIG.tablaAjustes)
+        .delete()
+        .eq('clave', CLAVE_FOTO_FINAL_NUBE);
+      return !borrado.error;
+    } catch (error) {
+      return false;
+    }
+  };
+
   /* ---------------------------- reacciones ------------------------------ */
 
   function crearHojaReacciones() {

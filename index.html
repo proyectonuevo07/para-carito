@@ -13475,6 +13475,7 @@ const capitulos = [
     /* ---------- Última página: tiempo de lectura y foto de recuerdo ---------- */
 
     const CLAVE_FOTO_FINAL = 'rc-foto-final-v1';
+    const CLAVE_FOTO_FINAL_SYNC = 'rc-foto-final-sync-v1';
     let inicioLecturaLibro = 0;
     let tiempoLecturaFinal = 0;
     let camRecuerdoStream = null;
@@ -13582,36 +13583,83 @@ const capitulos = [
       if (quitar) quitar.hidden = !tiene;
     }
 
-    function quitarFotoFinalGuardada() {
-      try { localStorage.removeItem(CLAVE_FOTO_FINAL); } catch (error) { /* sin permiso */ }
-      const boton = document.querySelector('.hoja-final-foto .polaroid-item');
-      if (boton) {
-        const imagen = boton.querySelector('img');
-        const original = boton.dataset.fotoOriginal || boton.dataset.originalSrc || '';
-        const notaOriginal = boton.dataset.fotoNotaOriginal || '';
-        delete boton.dataset.fotoPropia;
-        boton.dataset.note = notaOriginal;
-        boton.dataset.resolvedSrc = original;
-        boton.dataset.resolvedType = 'image';
-        boton.dataset.loaded = 'false';
-        const sello = boton.querySelector('.foto-final-sello');
-        if (sello) sello.remove();
-        if (imagen && original) {
-          imagen.onload = function () {
-            boton.dataset.loaded = 'true';
-            boton.dataset.missing = 'false';
-          };
-          imagen.onerror = function () {
-            imagen.onload = null;
-            imagen.onerror = null;
-            boton.dataset.loaded = 'false';
-            if (typeof resolvePolaroidButton === 'function') resolvePolaroidButton(boton);
-          };
-          boton.dataset.loaded = 'true';
-          boton.dataset.missing = 'false';
-          imagen.src = original;
-        }
+    function marcarFotoFinalSincronizada() {
+      try { localStorage.setItem(CLAVE_FOTO_FINAL_SYNC, '1'); } catch (error) { /* sin permiso */ }
+    }
+
+    async function cargarFotoFinalNube(boton, camara, quitar) {
+      if (!window.leerFotoFinalNube) return;
+      const url = await window.leerFotoFinalNube();
+      if (url === null) return; // Sin conexión: dejamos la foto que ya se ve.
+      if (url) {
+        try { localStorage.setItem(CLAVE_FOTO_FINAL, url); } catch (error) { /* sin permiso */ }
+        marcarFotoFinalSincronizada();
+        const objetivo = boton || document.querySelector('.hoja-final-foto .polaroid-item');
+        if (objetivo) aplicarFotoFinalEn(objetivo, url);
+        const botonCamara = camara || document.getElementById('foto-final-cam');
+        if (botonCamara) botonCamara.textContent = '📸 Volver a tomarme otra';
+        const botonQuitar = quitar || document.getElementById('foto-final-quitar');
+        if (botonQuitar) botonQuitar.hidden = false;
+        return;
       }
+      const local = leerFotoFinalGuardada();
+      if (/^https?:/.test(local)) {
+        // La foto compartida ya no existe: regresamos a la de siempre.
+        try {
+          localStorage.removeItem(CLAVE_FOTO_FINAL);
+          localStorage.removeItem(CLAVE_FOTO_FINAL_SYNC);
+        } catch (error) { /* sin permiso */ }
+        restaurarFotoFinalLocal(boton);
+        actualizarFotoFinalUI();
+        return;
+      }
+      // Si la foto quedó guardada solo en este dispositivo (sin internet),
+      // la subimos la próxima vez que se pueda.
+      let sincronizada = false;
+      try { sincronizada = localStorage.getItem(CLAVE_FOTO_FINAL_SYNC) === '1'; } catch (error) { /* sin permiso */ }
+      if (local && /^data:/.test(local) && !sincronizada && window.guardarFotoFinalNube) {
+        const subida = await window.guardarFotoFinalNube(local);
+        if (subida) marcarFotoFinalSincronizada();
+      }
+    }
+
+    function restaurarFotoFinalLocal(boton) {
+      const objetivo = boton || document.querySelector('.hoja-final-foto .polaroid-item');
+      if (!objetivo) return;
+      const imagen = objetivo.querySelector('img');
+      const original = objetivo.dataset.fotoOriginal || objetivo.dataset.originalSrc || '';
+      const notaOriginal = objetivo.dataset.fotoNotaOriginal || '';
+      delete objetivo.dataset.fotoPropia;
+      objetivo.dataset.note = notaOriginal;
+      objetivo.dataset.resolvedSrc = original;
+      objetivo.dataset.resolvedType = 'image';
+      objetivo.dataset.loaded = 'false';
+      const sello = objetivo.querySelector('.foto-final-sello');
+      if (sello) sello.remove();
+      if (imagen && original) {
+        imagen.onload = function () {
+          objetivo.dataset.loaded = 'true';
+          objetivo.dataset.missing = 'false';
+        };
+        imagen.onerror = function () {
+          imagen.onload = null;
+          imagen.onerror = null;
+          objetivo.dataset.loaded = 'false';
+          if (typeof resolvePolaroidButton === 'function') resolvePolaroidButton(objetivo);
+        };
+        objetivo.dataset.loaded = 'true';
+        objetivo.dataset.missing = 'false';
+        imagen.src = original;
+      }
+    }
+
+    function quitarFotoFinalGuardada() {
+      try {
+        localStorage.removeItem(CLAVE_FOTO_FINAL);
+        localStorage.removeItem(CLAVE_FOTO_FINAL_SYNC);
+      } catch (error) { /* sin permiso */ }
+      if (window.borrarFotoFinalNube) window.borrarFotoFinalNube();
+      restaurarFotoFinalLocal();
       actualizarFotoFinalUI();
       mostrarAvisoFoto('Listo, dejé la foto de siempre 🤍');
     }
@@ -13659,6 +13707,7 @@ const capitulos = [
       // estos botones directamente en vez de buscarlos por id.
       camara.textContent = guardada ? '📸 Volver a tomarme otra' : '📸 Tómame una foto';
       quitar.hidden = !guardada;
+      cargarFotoFinalNube(boton, camara, quitar);
     }
 
     function cerrarCamaraRecuerdo() {
@@ -13784,7 +13833,7 @@ const capitulos = [
           camRecuerdoTimer = 0;
           cuenta.textContent = '📸';
           const datos = capturarFotoCamara(video);
-          window.setTimeout(function () {
+          window.setTimeout(async function () {
             if (!document.body.contains(tarjeta)) return;
             if (!datos) {
               error.hidden = false;
@@ -13802,7 +13851,21 @@ const capitulos = [
             const boton = document.querySelector('.hoja-final-foto .polaroid-item');
             aplicarFotoFinalEn(boton, datos);
             actualizarFotoFinalUI();
-            mostrarAvisoFoto(guardada ? 'Foto guardada en este navegador 🤍' : 'Foto lista, pero no pude guardarla para después 🤍');
+            mostrarAvisoFoto('Guardando tu foto…');
+            let enNube = false;
+            if (window.guardarFotoFinalNube) {
+              const url = await window.guardarFotoFinalNube(datos);
+              if (url) {
+                enNube = true;
+                guardada = true;
+                try { localStorage.setItem(CLAVE_FOTO_FINAL, url); } catch (error) { /* sin permiso */ }
+                marcarFotoFinalSincronizada();
+                aplicarFotoFinalEn(boton, url);
+              }
+            }
+            mostrarAvisoFoto(enNube
+              ? 'Foto guardada, ya se puede ver desde cualquier dispositivo 🤍'
+              : (guardada ? 'Foto guardada en este navegador 🤍' : 'Foto lista, pero no pude guardarla para después 🤍'));
           }, 280);
         }, 1000);
       });
@@ -16104,6 +16167,6 @@ const capitulos = [
     
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-recuerdos.js?v=20261202-1"></script>
+  <script src="supabase-recuerdos.js?v=20261202-2"></script>
 </body>
 </html>
