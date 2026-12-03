@@ -4958,6 +4958,31 @@
       font-size: 17px;
     }
 
+    /* Instrucciones cortas en la primera página del capítulo 01. */
+    .chapter-letter.letter-guia {
+      width: min(88%, 340px);
+      padding: 18px 16px 14px;
+    }
+
+    .chapter-letter.letter-guia .monogram {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 5px;
+      font-size: 15px;
+    }
+
+    .chapter-letter.letter-guia .letter-kicker { font-size: 8px; }
+
+    .chapter-letter.letter-guia .letter-text {
+      margin: 4px 0 6px;
+      font-size: clamp(13px, 1.5vw, 15px);
+      line-height: 1.32;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .chapter-letter.letter-guia .letter-sign { font-size: 15px; }
+
     /* --- Washi, clip, sellos, ticket, nota y cera --- */
     .washi {
       position: absolute;
@@ -12602,6 +12627,8 @@ const capitulos = [
 
       const letter = document.createElement('div');
       letter.className = 'chapter-letter';
+      const esGuia = cap === 1;
+      if (esGuia) letter.classList.add('letter-guia');
 
       const kicker = document.createElement('span');
       kicker.className = 'letter-kicker';
@@ -12613,7 +12640,15 @@ const capitulos = [
 
       const text = document.createElement('p');
       text.className = 'letter-text';
-      text.textContent = 'Cada foto de este capítulo es un pedacito de nosotros.';
+      text.textContent = esGuia
+        ? [
+            'Este libro es un pedacito de nosotros.',
+            'Toca una foto y se abre en grande: ahí puedes reaccionar o escribir.',
+            'Escucha la música que puse para ti o busca la tuya en Spotify.',
+            'Junta cartas y canjéalas por regalos de verdad.',
+            'Tómate tu tiempo para descubrirlo todo.'
+          ].join('\n')
+        : 'Cada foto de este capítulo es un pedacito de nosotros.';
 
       const sign = document.createElement('span');
       sign.className = 'letter-sign';

@@ -1029,52 +1029,6 @@ create policy "recuerdos_eliminar" on storage.objects
         transform: rotate(-2deg);
       }
 
-      /* Guía corta para empezar a usar el libro. */
-      .fechas-guia { gap: 9px; }
-      .fechas-guia-intro {
-        max-width: 92%;
-        margin: 0 auto;
-        color: #5d4037;
-        font-family: 'Caveat', cursive;
-        font-size: clamp(14px, 1.9vw, 20px);
-        line-height: 1.18;
-      }
-      .fechas-guia-lista {
-        display: flex;
-        width: 100%;
-        flex-direction: column;
-        gap: 7px;
-        margin: 2px 0 0;
-        padding: 0;
-        list-style: none;
-        text-align: left;
-      }
-      .fechas-guia-item {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        align-items: start;
-        gap: 8px;
-        padding: 5px 10px;
-        border: 1px dashed rgba(139, 69, 19, 0.24);
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.55);
-      }
-      .fechas-guia-icono {
-        font-size: clamp(14px, 1.8vw, 19px);
-        line-height: 1.15;
-      }
-      .fechas-guia-texto {
-        color: #3e2723;
-        font-family: 'Caveat', cursive;
-        font-size: clamp(13px, 1.75vw, 18px);
-        line-height: 1.15;
-      }
-      .fechas-guia-calendario {
-        align-self: center;
-        margin-top: 3px;
-        font-size: clamp(11px, 1.4vw, 15px);
-      }
-      .fechas-guia-calendario:disabled { cursor: default; opacity: 0.85; }
       .fechas-lista {
         display: flex;
         width: 100%;
@@ -1550,11 +1504,6 @@ create policy "recuerdos_eliminar" on storage.objects
           text-align: left;
         }
         .fechas-lista { gap: 4px; }
-        .fechas-guia { gap: 7px; }
-        .fechas-guia-intro { font-size: 14px; }
-        .fechas-guia-lista { gap: 4px; }
-        .fechas-guia-item { padding: 4px 7px; }
-        .fechas-guia-texto { font-size: 13px; }
       }
       @media (max-height: 560px) {
         .rc-animacion { padding: 6px; }
@@ -1574,10 +1523,6 @@ create policy "recuerdos_eliminar" on storage.objects
         .fechas-nota { font-size: clamp(13px, 1.75vw, 18px); }
         .fechas-item-calendario { margin-top: 3px; padding: 1px 7px 2px; }
         .fechas-celebrar { margin-top: 4px; padding: 5px 14px; }
-        .fechas-guia { gap: 7px; }
-        .fechas-guia-lista { gap: 5px; }
-        .fechas-guia-item { padding: 4px 9px; }
-        .fechas-guia-texto { font-size: clamp(12px, 1.65vw, 16px); }
       }
       @media (max-height: 560px) {
         .fechas-page { gap: 4px; padding: 3% 6% 16px; }
@@ -1602,13 +1547,6 @@ create policy "recuerdos_eliminar" on storage.objects
         }
         .fechas-celebrar { margin-top: 3px; padding: 4px 12px; font-size: clamp(12px, 1.6vw, 15px); }
         .fechas-sello-hoy { margin-top: 2px; padding: 2px 8px; font-size: clamp(11px, 1.5vw, 15px); }
-        .fechas-guia { gap: 5px; }
-        .fechas-guia-intro { font-size: clamp(12px, 1.6vw, 16px); }
-        .fechas-guia-lista { gap: 3px; }
-        .fechas-guia-item { gap: 6px; padding: 2px 8px; }
-        .fechas-guia-icono { font-size: clamp(12px, 1.6vw, 16px); }
-        .fechas-guia-texto { font-size: clamp(11px, 1.5vw, 15px); }
-        .fechas-guia-calendario { margin-top: 2px; padding: 1px 6px 2px; font-size: clamp(9px, 1.1vw, 11px); }
       }
     `;
     document.head.append(estilo);
@@ -1974,36 +1912,54 @@ create policy "recuerdos_eliminar" on storage.objects
       izquierda.append(aviso);
     }
 
-    const paginaDer = crear('div', 'fechas-page fechas-guia');
-    paginaDer.append(crear('div', 'fechas-kicker', 'Para empezar'));
-    paginaDer.append(crear('h3', 'fechas-titulo', 'Qué hay en este libro'));
-    paginaDer.append(crear('p', 'fechas-guia-intro', 'Es un pedacito de nosotros: fotos, música y recuerdos para que los vivas a tu ritmo.'));
+    const paginaDer = crear('div', 'fechas-page');
+    paginaDer.append(crear('div', 'fechas-kicker', 'Fechas que no quiero olvidar'));
+    paginaDer.append(crear('h3', 'fechas-titulo', 'Nuestro calendario'));
 
-    const guia = crear('ul', 'fechas-guia-lista');
-    [
-      ['📸', 'Toca una foto y se abre en grande: ahí puedes reaccionar o escribir lo que te recuerde.'],
-      ['🎵', 'Toca la música para escuchar lo que puse para ti; también puedes buscar la tuya en Spotify.'],
-      ['🃏', 'Junta cartas y canjéalas por regalos de verdad.'],
-      ['🤍', 'Tómate tu tiempo para descubrirlo todo. No hay prisa.']
-    ].forEach(function (fila) {
-      const item = crear('li', 'fechas-guia-item');
-      item.append(crear('span', 'fechas-guia-icono', fila[0]));
-      item.append(crear('span', 'fechas-guia-texto', fila[1]));
-      guia.append(item);
+    const lista = crear('ul', 'fechas-lista');
+    eventos.forEach((evento, posicion) => {
+      const item = crear('li', 'fechas-item' + (posicion === 0 ? ' proximo' : ''));
+      item.append(crear('span', 'fechas-item-icono', evento.icono || '💛'));
+      const centro = crear('div', 'fechas-item-centro');
+      centro.append(crear('div', 'fechas-item-titulo', evento.titulo));
+      const fechaTexto = `${evento.dia} de ${MESES[evento.mes - 1]}${evento.edad ? (evento.cumple ? ` · cumple ${evento.edad}` : ` · ${evento.edad} años`) : ''}`;
+      centro.append(crear('div', 'fechas-item-fecha', fechaTexto));
+      if (evento.calendario) {
+        const agregar = crear('button', 'fechas-item-calendario', '📅 Al calendario');
+        agregar.type = 'button';
+        agregar.title = 'Agregar este día a tu calendario';
+        agregar.addEventListener('click', function () {
+          abrirCalendarioCumple(evento);
+          const pagina = item.closest('.fechas-page');
+          const nota = pagina ? pagina.querySelector('.fechas-nota') : null;
+          if (nota) nota.textContent = 'Cuando llegue el día, vuelve al álbum para ver la sorpresa 🎁';
+        });
+        centro.append(agregar);
+      }
+      item.append(centro);
+      const cuando = evento.dias === 0
+        ? '¡es hoy!'
+        : evento.dias === 1 ? 'mañana' : `faltan ${evento.dias} días`;
+      item.append(crear('span', 'fechas-item-cuando' + (evento.dias === 0 ? ' hoy' : ''), cuando));
+      lista.append(item);
     });
-    paginaDer.append(guia);
+    paginaDer.append(lista);
 
-    const cumpleCarito = eventos.find(function (evento) { return evento.calendario; });
-    if (cumpleCarito) {
-      const agregar = crear('button', 'fechas-item-calendario fechas-guia-calendario', '🎂 9 de diciembre · Agregar a mi calendario');
-      agregar.type = 'button';
-      agregar.title = 'Agregar el cumpleaños de Carito a tu calendario';
-      agregar.addEventListener('click', function () {
-        abrirCalendarioCumple(cumpleCarito);
-        agregar.textContent = 'Listo, nos vemos ese día 🎁';
-        agregar.disabled = true;
-      });
-      paginaDer.append(agregar);
+    const celebrar = crear('button', 'fechas-celebrar', 'Celebrar 🎉');
+    celebrar.type = 'button';
+    celebrar.title = 'Un poquito de confeti';
+    celebrar.addEventListener('click', () => lanzarConfeti(110));
+    paginaDer.append(celebrar);
+
+    const proximoTexto = proximo.dias === 0
+      ? `Hoy es ${proximo.titulo}.`
+      : `Lo próximo: ${proximo.titulo}, en ${proximo.dias} día${proximo.dias === 1 ? '' : 's'}.`;
+    paginaDer.append(crear('div', 'fechas-nota', proximoTexto));
+
+    const hoyEvento = eventoDeHoy();
+    if (hoyEvento) {
+      paginaDer.classList.add('fechas-hoy');
+      paginaDer.append(crear('div', 'fechas-sello-hoy', '♥ Hoy es ' + hoyEvento.titulo));
     }
 
     derecha.append(paginaDer);
