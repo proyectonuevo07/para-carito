@@ -9167,6 +9167,9 @@ guías
 
     const CLAVE_LOCAL = 'caritoJuegoV1';
     const CLAVE_NUBE = 'juego-carito-v1';
+    const CLAVE_RESET_JUEGO = 'rc-reset-juego-v1';
+    const RESET_JUEGO_TOKEN = '20261202-1';
+    const RESET_JUEGO_NUBE = 'reset-juego-' + RESET_JUEGO_TOKEN;
     // Si algún día quieres que el vale llegue directo a tu WhatsApp, pon aquí tu
     // número con lada de país, sin signos: por ejemplo '5215512345678'.
     const WA_NUMERO = '525541765123';
@@ -9491,7 +9494,8 @@ guías
       sobreDiario: '', rachaDias: 0, ultimoDiaJuego: '', premiosDias: {},
       hitos: {}, repetidas: { comun: 0, rara: 0, epica: 0, legendaria: 0, exclusiva: 0 },
       misiones: { fecha: '', aciertos: 0, partidas: 0, sobres: 0, cobradas: {} },
-      _x2: false, _doble: false, _ganadas: 0, _sobresRonda: 0, _tiersRonda: {}
+      _x2: false, _doble: false, _ganadas: 0, _sobresRonda: 0, _tiersRonda: {},
+      resetJuegoToken: ''
     };
 
     let estado = normalizar(BASE);
@@ -9574,9 +9578,39 @@ guías
       } catch (error) { /* datos viejos */ }
     }
 
+    function aplicarResetJuego() {
+      let token = '';
+      try { token = localStorage.getItem(CLAVE_RESET_JUEGO) || ''; } catch (error) { /* sin permiso */ }
+      if (token === RESET_JUEGO_TOKEN) return;
+      estado = normalizar(BASE);
+      estado.resetJuegoToken = RESET_JUEGO_NUBE;
+      try { localStorage.setItem(CLAVE_RESET_JUEGO, RESET_JUEGO_TOKEN); } catch (error) { /* sin permiso */ }
+      guardar();
+    }
+
     function fusionar(remoto) {
       if (!remoto || typeof remoto !== 'object') return;
       const r = normalizar(remoto);
+      // Si el estado de la nube trae un reinicio nuevo, empezamos de cero
+      // en este dispositivo en vez de mezclar el progreso viejo.
+      const tokenNube = r.resetJuegoToken || '';
+      const tokenLocal = estado.resetJuegoToken || '';
+      if (tokenNube && tokenLocal !== tokenNube) {
+        estado = normalizar(BASE);
+        estado.resetJuegoToken = tokenNube;
+        guardar();
+        pintarHud();
+        pintarMuralEnVivo();
+        pintarAfueraEnVivo();
+        pintarTiendaEnVivo();
+        return;
+      }
+      if (tokenLocal && tokenNube !== tokenLocal) {
+        // Este dispositivo ya se reinició; volvemos a subir el estado limpio
+        // si la nube todavía tenía el progreso viejo.
+        programarNube();
+        return;
+      }
       if (r.resetSobresToken && estado.resetSobresToken !== r.resetSobresToken) {
         estado.sobres = [];
         estado.sobresTotal = 0;
@@ -11392,6 +11426,7 @@ guías
     window.pintarSpreadTienda = pintarSpreadTienda;
 
     cargarLocal();
+    aplicarResetJuego();
     revisarDias();
     pintarHud();
     sincronizarNube(0);
@@ -14342,6 +14377,8 @@ const capitulos = [
 
     const CLAVE_MENSAJES = 'mensajes-fotos-v1';
     const CLAVE_MENSAJES_LOCAL = 'rc-mensajes-fotos';
+    const CLAVE_MENSAJES_RESET = 'rc-mensajes-reset-v1';
+    const RESET_MENSAJES_TOKEN = '20261202-1';
     const REACCIONES_FOTO = ['❤️', '🥹', '😂', '😍', '🌼', '✨'];
     const MESES_MENSAJE = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
       'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -14376,6 +14413,15 @@ const capitulos = [
 
     function guardarMensajesLocal() {
       try { localStorage.setItem(CLAVE_MENSAJES_LOCAL, JSON.stringify(mensajesFotos)); } catch (error) { /* sin permiso */ }
+    }
+
+    function aplicarResetMensajes() {
+      let token = '';
+      try { token = localStorage.getItem(CLAVE_MENSAJES_RESET) || ''; } catch (error) { /* sin permiso */ }
+      if (token === RESET_MENSAJES_TOKEN) return;
+      mensajesFotos = {};
+      guardarMensajesLocal();
+      try { localStorage.setItem(CLAVE_MENSAJES_RESET, RESET_MENSAJES_TOKEN); } catch (error) { /* sin permiso */ }
     }
 
     function guardarMensajes() {
@@ -14550,6 +14596,7 @@ const capitulos = [
     }
 
     cargarMensajesLocal();
+    aplicarResetMensajes();
     sincronizarMensajes(0);
 
     function parseRazones(id) {
