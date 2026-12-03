@@ -12558,6 +12558,10 @@ const capitulos = [
       return [left, right];
     }
 
+    // Solo unas cuantas páginas conservan la nota de "qué bonito es recordarte".
+    // Así no se repite en cada collage y se siente más especial.
+    const SPREADS_CON_NOTA_RECORDARTE = new Set([2, 6, 10, 14, 18, 23, 27]);
+
     function decorarHojaCollage(hoja, lado, spread = {}, spreadIndex = 0) {
       const esIzquierda = lado === 'izq';
       const cap = Number(spread.chapter && spread.chapter.num) || 1;
@@ -12576,7 +12580,9 @@ const capitulos = [
         hoja.append(makeDoodle('star', 'doodle-collage-star'));
       } else {
         hoja.append(makeTicket('SIEMPRE', 'tú y yo', 'ticket-collage'));
-        hoja.append(makeNota('qué bonito\nes recordarte', 'nota-collage'));
+        if (SPREADS_CON_NOTA_RECORDARTE.has(spreadIndex)) {
+          hoja.append(makeNota('qué bonito\nes recordarte', 'nota-collage'));
+        }
         hoja.append(makeWaxSeal('J&C', 'sello-cera-collage'));
         hoja.append(makeDoodle('heart', 'doodle-collage-der'));
         hoja.append(makeDoodle('arrow', 'doodle-collage-arrow'));
