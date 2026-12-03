@@ -11974,7 +11974,8 @@ const capitulos = [
         }
       });
 
-      const fotoFinal = recuerdos[recuerdos.length - 1];
+      const fotoFinal = recuerdos.find((item) => item.archivo === 'IMG-20250709-WA0003.jpg')
+        || recuerdos[recuerdos.length - 1];
       const ultimoCapitulo = capitulos[capitulos.length - 1];
       recuerdosActividad = recuerdos.filter((item) => (
         item.type === 'image' && (!fotoFinal || item.archivo !== fotoFinal.archivo)
@@ -13619,7 +13620,10 @@ const capitulos = [
 
       const guardada = leerFotoFinalGuardada();
       if (guardada) aplicarFotoFinalEn(boton, guardada);
-      actualizarFotoFinalUI();
+      // La página todavía no está en el documento, así que actualizamos
+      // estos botones directamente en vez de buscarlos por id.
+      camara.textContent = guardada ? '📸 Volver a tomarme otra' : '📸 Tómame una foto';
+      quitar.hidden = !guardada;
     }
 
     function cerrarCamaraRecuerdo() {
